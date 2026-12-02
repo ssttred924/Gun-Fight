@@ -1,0 +1,14 @@
+{
+    "name": "GunFight.AI.BehaviorTree",
+    "rootNamespace": "GunFight.AI.BehaviorTree",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,20 @@
+{
+    "name": "GunFight.Player",
+    "rootNamespace": "GunFight.Player",
+    "references": [
+        "GunFight.Core",
+        "GunFight.Weapons",
+        "GunFight.Combat",
+        "GunFight.Data",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

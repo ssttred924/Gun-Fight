@@ -1,0 +1,19 @@
+{
+    "name": "GunFight.AI.Enemy",
+    "rootNamespace": "GunFight.AI.Enemy",
+    "references": [
+        "GunFight.Core",
+        "GunFight.Combat",
+        "GunFight.Data",
+        "GunFight.AI.BehaviorTree"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

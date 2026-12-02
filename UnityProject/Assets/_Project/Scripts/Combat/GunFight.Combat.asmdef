@@ -1,0 +1,16 @@
+{
+    "name": "GunFight.Combat",
+    "rootNamespace": "GunFight.Combat",
+    "references": [
+        "GunFight.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

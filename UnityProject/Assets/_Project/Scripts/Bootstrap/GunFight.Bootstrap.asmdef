@@ -1,0 +1,23 @@
+{
+    "name": "GunFight.Bootstrap",
+    "rootNamespace": "GunFight.Bootstrap",
+    "references": [
+        "GunFight.Core",
+        "GunFight.AI.BehaviorTree",
+        "GunFight.Data",
+        "GunFight.Combat",
+        "GunFight.Weapons",
+        "GunFight.Player",
+        "GunFight.AI.Enemy",
+        "GunFight.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

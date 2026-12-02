@@ -12,7 +12,8 @@ Gun-Fight：Unity 6000.3.12f1 第一人稱射擊遊戲（面試作品），敵�
 # 路徑
 - Unity 專案位於 `UnityProject/`
 - 所有自製腳本放在 `UnityProject/Assets/_Project/Scripts/` 下對應的模組資料夾：
-  - `Core/`：DI 組裝點（Composition Root）、共用介面
+  - `Core/`：只放共用介面
+  - `Bootstrap/`：DI 組裝點（Composition Root）
   - `Player/`：移動、視角、輸入
   - `Weapons/`：槍械、射擊、彈藥
   - `Combat/`：生命值、傷害介面
