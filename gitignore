@@ -1,0 +1,71 @@
+# ============================================================
+# Gun-Fight Repo .gitignore
+# Unity 專案位於 UnityProject/ 子資料夾
+# ============================================================
+
+# ---------- Unity 自動產生（可重建，不需版控）----------
+/UnityProject/[Ll]ibrary/
+/UnityProject/[Tt]emp/
+/UnityProject/[Oo]bj/
+/UnityProject/[Bb]uild/
+/UnityProject/[Bb]uilds/
+/UnityProject/[Ll]ogs/
+/UnityProject/[Uu]ser[Ss]ettings/
+/UnityProject/[Mm]emoryCaptures/
+/UnityProject/[Rr]ecordings/
+
+# Asset Store Tools 外掛
+/UnityProject/[Aa]ssets/AssetStoreTools*
+
+# Unity 自動產生的 meta（僅限這些資料夾，其他 .meta 必須提交）
+/UnityProject/[Aa]ssets/Plugins/Editor/JetBrains*
+/UnityProject/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/UnityProject/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Addressables 建置內容
+/UnityProject/[Aa]ssets/AddressableAssetsData/*/*.bin*
+
+# ---------- IDE / 編輯器產生的方案檔 ----------
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity 當機與除錯輸出
+sysinfo.txt
+crashlytics-build.properties
+*.pdb.meta
+*.mdb.meta
+
+# ---------- 建置輸出 ----------
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# ---------- 作業系統 ----------
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------- Claude Code 個人設定（不共享）----------
+.claude/settings.local.json
