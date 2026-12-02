@@ -4,8 +4,8 @@ namespace GunFight.AI.BehaviorTree
 {
     public class BTSequence : BTNode
     {
-        private List<BTNode> children = new List<BTNode>();
-        private BTNode runningNode = null;
+        private List<BTNode> _children = new List<BTNode>();
+        private BTNode _runningNode = null;
 
         public BTSequence(string nodeName) : base(WaitType.NoWait, nodeName)
         {
@@ -15,49 +15,50 @@ namespace GunFight.AI.BehaviorTree
         public void AddChildNode(BTNode node)
         {
             node.Parent = this;
-            children.Add(node);
+            _children.Add(node);
         }
 
         public override void Execute()
         {
-            if (children == null || children.Count == 0)
-            {
+            if (Status == Status.Finish) 
+                return;
+
+            if (_children == null || _children.Count == 0)
                 throw new System.Exception("Sequence node can not be leaf.");
-            }
 
             Status = Status.Running;
-            if (runningNode != null)
+            if (_runningNode != null)
             {
-                if (runningNode.GetStatus == Status.Running)
+                if (_runningNode.GetStatus == Status.Running)
                 {
-                    runningNode.Execute();
+                    _runningNode.Execute();
                     return;
                 }
             }
-            runningNode = null;
-            foreach (BTNode child in children)
+            _runningNode = null;
+            foreach (BTNode child in _children)
             {
                 if (child.GetStatus == Status.Idle)
                 {
-                    runningNode = child;
+                    _runningNode = child;
                     break;
                 }
             }
-            if (runningNode == null)
+            if (_runningNode == null)
             {
-                Reset();
+                Status = Status.Finish;
             }
             else
             {
-                runningNode.Execute();
+                _runningNode.Execute();
             }
         }
 
         public override void Reset()
         {
             Status = Status.Idle;
-            runningNode = null;
-            foreach (BTNode child in children)
+            _runningNode = null;
+            foreach (BTNode child in _children)
             {
                 child.Reset();
             }

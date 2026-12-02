@@ -4,8 +4,8 @@ namespace GunFight.AI.BehaviorTree
 {
     public class BTSelect : BTNode
     {
-        private List<BTNode> children = new List<BTNode>();
-        private BTNode runningNode = null;
+        private List<BTNode> _children = new List<BTNode>();
+        private BTNode _runningNode = null;
 
         public BTSelect(string nodeName) : base(WaitType.NoWait, nodeName)
         {
@@ -15,25 +15,26 @@ namespace GunFight.AI.BehaviorTree
         public void AddChildNode(BTNode node)
         {
             node.Parent = this;
-            children.Add(node);
+            _children.Add(node);
         }
 
         public override void Execute()
         {
-            if (children == null || children.Count == 0)
-            {
+            if (Status == Status.Finish) 
+                return;
+
+            if (_children == null || _children.Count == 0)
                 throw new System.Exception("Selector node can not be leaf.");
-            }
 
             // 如果沒有正在 Run 的子節點，或正在 Run 的子節點 WaitType 為 NoWait，或正在 Run 的子節點 Status 為 Finish
-            if (runningNode == null || runningNode != null &&
-                (runningNode.GetWaitType == WaitType.NoWait || runningNode.GetStatus == Status.Finish))
+            if (_runningNode == null || _runningNode != null &&
+                (_runningNode.GetWaitType == WaitType.NoWait || _runningNode.GetStatus == Status.Finish))
             {
                 BTNode selectedNode = null;
                 int selectedNodePriority = 0;
 
                 // 尋找目前子節點中優先度最高的
-                foreach (BTNode child in children)
+                foreach (BTNode child in _children)
                 {
                     if (selectedNode == null)
                     {
@@ -53,28 +54,25 @@ namespace GunFight.AI.BehaviorTree
 
                 // 如果目前 Run 的子節點不是目前選中的就將其 Reset
                 // 如果它是目前在 Run 的子節點就不動
-                if (runningNode != null)
+                if (_runningNode != null)
                 {
-                    if (runningNode != selectedNode)
-                    {
-                        runningNode.Reset();
-                    }
+                    if (_runningNode != selectedNode)
+                        _runningNode.Reset();
                 }
-                runningNode = selectedNode;
+                _runningNode = selectedNode;
             }
 
-            // 如果目前 Run 的子節點為 Finish 就將此節點 Reset
             // 不是 Finish 就將此節點狀態設為 Running，並執行子節點的 Execute
-            if (runningNode != null)
+            if (_runningNode != null)
             {
-                if (runningNode.GetStatus == Status.Finish)
+                if (_runningNode.GetStatus == Status.Finish)
                 {
-                    Reset();
+                    Status = Status.Finish;
                 }
                 else
                 {
                     Status = Status.Running;
-                    runningNode.Execute();
+                    _runningNode.Execute();
                 }
             }
         }
@@ -82,8 +80,8 @@ namespace GunFight.AI.BehaviorTree
         public override void Reset()
         {
             Status = Status.Idle;   // 將狀態改為 Idle
-            runningNode = null;     // 設為目前沒有執行中的子節點
-            foreach (BTNode child in children)
+            _runningNode = null;     // 設為目前沒有執行中的子節點
+            foreach (BTNode child in _children)
             {
                 child.Reset();      // 將所有子節點 Reset
             }

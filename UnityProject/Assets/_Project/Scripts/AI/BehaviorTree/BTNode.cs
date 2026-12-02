@@ -20,40 +20,40 @@ namespace GunFight.AI.BehaviorTree
 
     public abstract class BTNode
     {
-        private Status status;
-        private WaitType waitType;
-        private string nodeName;
+        private Status _status;
+        private WaitType _waitType;
+        private string _nodeName;
 
         public BTNode Parent { get; set; }
         public PriorityDelegate Priority { get; set; }
 
         protected Status Status
         {
-            get { return status; }
-            set { status = value; }
+            get { return _status; }
+            set { _status = value; }
         }
 
         public Status GetStatus
         {
-            get { return status; }
+            get { return _status; }
         }
 
         public WaitType GetWaitType
         {
-            get { return waitType; }
+            get { return _waitType; }
         }
 
         public string NodeName
         {
-            get { return nodeName; }
+            get { return _nodeName; }
         }
 
         public BTNode(WaitType waitType, string nodeName)
         {
             Parent = null;
-            status = Status.Idle;
-            this.waitType = waitType;
-            this.nodeName = nodeName;
+            _status = Status.Idle;
+            _waitType = waitType;
+            _nodeName = nodeName;
         }
 
         public abstract void Execute();

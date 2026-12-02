@@ -28,11 +28,17 @@ Gun-Fight：Unity 6000.3.12f1 第一人稱射擊遊戲（面試作品），敵�
 
 # 程式風格
 - 大括號使用 Allman 風格（左大括號獨立一行）。
+- if 的成立區塊只有一行陳述式且沒有 else 時，不加大括號，陳述式換行縮排：
+  ```csharp
+  if (Status == Status.Finish)
+      return;
+  ```
 - 註解使用繁體中文。
 - 類別名稱不使用 Manager 後綴。
 - 不使用 Singleton，改用依賴注入。
 - 命名空間依資料夾對應，例如 `GunFight.AI.BehaviorTree`。
 - 欄位序列化使用 `[SerializeField] private`，不使用 public 欄位。
+- 私有成員變數使用 `_camelCase`（含序列化欄位）；常數、屬性、事件使用 PascalCase；參數與區域變數使用 camelCase。
 
 # Unity 注意事項
 - 不要手動建立或修改 `.meta` 檔，由 Unity 自動產生。

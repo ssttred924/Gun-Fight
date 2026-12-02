@@ -11,7 +11,7 @@ namespace GunFight.AI.BehaviorTree
         public event UnityAction<BTAction> OnUpdate;
         public event UnityAction OnExit;
 
-        private bool isInit = false;
+        private bool _isInit = false;
 
         public BTAction(string nodeName) : base(WaitType.Wait, nodeName)
         {
@@ -34,9 +34,7 @@ namespace GunFight.AI.BehaviorTree
         public override void Execute()
         {
             if (Status == Status.Finish)
-            {
                 return;
-            }
 
             // duration 為 -1 會永遠執行直到被 Reset，為 0 會執行一幀
             if (duration < 0)
@@ -58,9 +56,9 @@ namespace GunFight.AI.BehaviorTree
 
             if (Status == Status.Running)
             {
-                if (!isInit)
+                if (!_isInit)
                 {
-                    isInit = true;
+                    _isInit = true;
                     OnEnter?.Invoke();
                 }
                 else
@@ -79,10 +77,11 @@ namespace GunFight.AI.BehaviorTree
 
         public override void Reset()
         {
-            OnExit?.Invoke();
+            if (Status == Status.Running)
+                OnExit?.Invoke();
             runTime = 0;
             Status = Status.Idle;
-            isInit = false;
+            _isInit = false;
         }
     }
 }
