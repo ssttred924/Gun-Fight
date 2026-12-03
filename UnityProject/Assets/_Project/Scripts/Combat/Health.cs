@@ -9,9 +9,10 @@ namespace GunFight.Combat
     public class Health : MonoBehaviour, IDamageable
     {
         [SerializeField] private float _maxHealth = 100f;
+        [SerializeField] private float _currentHealth = 100f;
 
         /// <summary>目前生命值。</summary>
-        public float CurrentHealth { get; private set; }
+        public float CurrentHealth { get { return _currentHealth; } }
 
         /// <summary>是否已死亡。</summary>
         public bool IsDead { get; private set; }
@@ -24,7 +25,7 @@ namespace GunFight.Combat
 
         private void Awake()
         {
-            CurrentHealth = _maxHealth;
+            _currentHealth = _maxHealth;
             IsDead = false;
         }
 
@@ -34,7 +35,7 @@ namespace GunFight.Combat
         public void Initialize(float maxHealth)
         {
             _maxHealth = maxHealth;
-            CurrentHealth = maxHealth;
+            _currentHealth = maxHealth;
             IsDead = false;
         }
 
@@ -44,7 +45,7 @@ namespace GunFight.Combat
             if (IsDead || info.Amount <= 0f)
                 return;
 
-            CurrentHealth = Mathf.Max(0f, CurrentHealth - info.Amount);
+            _currentHealth = Mathf.Max(0f, CurrentHealth - info.Amount);
             Damaged?.Invoke(info);
 
             if (CurrentHealth <= 0f)

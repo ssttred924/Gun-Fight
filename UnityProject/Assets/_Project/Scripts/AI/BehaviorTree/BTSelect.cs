@@ -7,6 +7,14 @@ namespace GunFight.AI.BehaviorTree
         private List<BTNode> _children = new List<BTNode>();
         private BTNode _runningNode = null;
 
+        /// <summary>
+        /// 目前選中執行的子節點，供除錯顯示使用；尚未選擇時為 null。
+        /// </summary>
+        public BTNode RunningNode
+        {
+            get { return _runningNode; }
+        }
+
         public BTSelect(string nodeName) : base(WaitType.NoWait, nodeName)
         {
         }

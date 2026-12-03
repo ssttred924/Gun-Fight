@@ -1,0 +1,208 @@
+using System;
+using GunFight.Combat;
+using GunFight.Data;
+using UnityEngine;
+
+namespace GunFight.Weapons
+{
+    /// <summary>
+    /// Hitscan 槍械：由外部呼叫 <see cref="Initialize"/> 注入瞄準起點與持有者後，
+    /// 透過 <see cref="TryFire"/> 與 <see cref="TryReload"/> 操作。
+    /// </summary>
+    public class Gun : MonoBehaviour
+    {
+        // 單次射線最多記錄的命中數，用來略過持有者自身的 Collider
+        private const int MaxRaycastHits = 16;
+
+        [SerializeField] private WeaponData _data;
+        [SerializeField] private LayerMask _hitMask = Physics.DefaultRaycastLayers;
+        [SerializeField] private ParticleSystem _muzzleFlash;
+
+        private readonly RaycastHit[] _hitBuffer = new RaycastHit[MaxRaycastHits];
+
+        private Transform _aimOrigin;
+        private GameObject _owner;
+        private bool _isInitialized;
+        private float _nextFireTime;
+        private float _reloadEndTime;
+
+        /// <summary>彈匣內目前的子彈數。</summary>
+        public int CurrentAmmo { get; private set; }
+
+        /// <summary>彈匣容量；未指定 WeaponData 時為 0。</summary>
+        public int MagazineSize => _data != null ? _data.MagazineSize : 0;
+
+        /// <summary>是否正在換彈。</summary>
+        public bool IsReloading { get; private set; }
+
+        /// <summary>是否為全自動武器；未指定 WeaponData 時為 false。</summary>
+        public bool IsAutomatic => _data != null && _data.IsAutomatic;
+
+        /// <summary>彈藥數變動時觸發，參數為（目前子彈數, 彈匣容量）。</summary>
+        public event Action<int, int> AmmoChanged;
+
+        /// <summary>射線命中任何物體時觸發。</summary>
+        public event Action<RaycastHit> Hit;
+
+        /// <summary>每次開火時觸發（不論是否命中）。</summary>
+        public event Action Fired;
+
+        /// <summary>開始換彈時觸發。</summary>
+        public event Action ReloadStarted;
+
+        /// <summary>換彈完成時觸發。</summary>
+        public event Action ReloadFinished;
+
+        /// <summary>
+        /// 注入瞄準起點與持有者，並裝滿彈匣。
+        /// </summary>
+        /// <param name="aimOrigin">射線起點，沿其 forward 方向射擊。</param>
+        /// <param name="owner">持有者，射線會略過其底下的 Collider。</param>
+        public void Initialize(Transform aimOrigin, GameObject owner)
+        {
+            if (_data == null)
+            {
+                Debug.LogError($"{name}：Gun 未指定 WeaponData，無法初始化。", this);
+                return;
+            }
+
+            if (aimOrigin == null)
+            {
+                Debug.LogError($"{name}：Gun 未取得 aimOrigin，無法初始化。", this);
+                return;
+            }
+
+            _aimOrigin = aimOrigin;
+            _owner = owner;
+            _nextFireTime = 0f;
+            IsReloading = false;
+            CurrentAmmo = _data.MagazineSize;
+            _isInitialized = true;
+
+            AmmoChanged?.Invoke(CurrentAmmo, MagazineSize);
+        }
+
+        /// <summary>
+        /// 嘗試開火。未初始化、換彈中、射速冷卻中或彈匣為空時不射擊；彈匣為空時自動開始換彈。
+        /// </summary>
+        public void TryFire()
+        {
+            if (!_isInitialized || IsReloading)
+                return;
+
+            if (Time.time < _nextFireTime)
+                return;
+
+            if (CurrentAmmo <= 0)
+            {
+                TryReload();
+                return;
+            }
+
+            CurrentAmmo--;
+            _nextFireTime = _data.FireRate > 0f ? Time.time + 1f / _data.FireRate : float.PositiveInfinity;
+
+            if (_muzzleFlash != null)
+                _muzzleFlash.Play();
+
+            Fired?.Invoke();
+            AmmoChanged?.Invoke(CurrentAmmo, MagazineSize);
+
+            Shoot();
+        }
+
+        /// <summary>
+        /// 嘗試換彈。彈匣未滿且未在換彈時開始換彈，經過 reloadTime 後完成。
+        /// </summary>
+        public void TryReload()
+        {
+            if (!_isInitialized || IsReloading)
+                return;
+
+            if (CurrentAmmo >= MagazineSize)
+                return;
+
+            IsReloading = true;
+            _reloadEndTime = Time.time + _data.ReloadTime;
+            ReloadStarted?.Invoke();
+        }
+
+        private void Update()
+        {
+            if (!IsReloading)
+                return;
+
+            if (Time.time < _reloadEndTime)
+                return;
+
+            IsReloading = false;
+            CurrentAmmo = MagazineSize;
+            AmmoChanged?.Invoke(CurrentAmmo, MagazineSize);
+            ReloadFinished?.Invoke();
+        }
+
+        private void Shoot()
+        {
+            Vector3 origin = _aimOrigin.position;
+            Vector3 direction = GetSpreadDirection();
+
+            int hitCount = Physics.RaycastNonAlloc(origin, direction, _hitBuffer, _data.Range, _hitMask,
+                QueryTriggerInteraction.Ignore);
+
+            if (!TryGetNearestHit(hitCount, out RaycastHit hit))
+                return;
+
+            Hit?.Invoke(hit);
+
+            IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
+
+            if (damageable != null)
+                damageable.TakeDamage(new DamageInfo(_data.Damage, hit.point, direction, _owner));
+        }
+
+        /// <summary>
+        /// 以瞄準方向為中心，在 spreadAngle 範圍內隨機偏移。
+        /// </summary>
+        private Vector3 GetSpreadDirection()
+        {
+            if (_data.SpreadAngle <= 0f)
+                return _aimOrigin.forward;
+
+            Vector2 offset = UnityEngine.Random.insideUnitCircle * _data.SpreadAngle;
+            Quaternion spread = Quaternion.Euler(offset.y, offset.x, 0f);
+            return _aimOrigin.rotation * spread * Vector3.forward;
+        }
+
+        /// <summary>
+        /// 從命中結果中找出最近、且不屬於持有者的命中點。RaycastNonAlloc 的結果不保證依距離排序。
+        /// </summary>
+        private bool TryGetNearestHit(int hitCount, out RaycastHit nearest)
+        {
+            nearest = default;
+            float nearestDistance = float.PositiveInfinity;
+            bool found = false;
+
+            for (int i = 0; i < hitCount; i++)
+            {
+                RaycastHit candidate = _hitBuffer[i];
+
+                if (IsOwnerCollider(candidate.collider))
+                    continue;
+
+                if (candidate.distance < nearestDistance)
+                {
+                    nearest = candidate;
+                    nearestDistance = candidate.distance;
+                    found = true;
+                }
+            }
+
+            return found;
+        }
+
+        private bool IsOwnerCollider(Collider collider)
+        {
+            return _owner != null && collider.transform.IsChildOf(_owner.transform);
+        }
+    }
+}

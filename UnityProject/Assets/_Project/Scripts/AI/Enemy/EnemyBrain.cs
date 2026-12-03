@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Text;
 using GunFight.AI.BehaviorTree;
 using GunFight.Combat;
 using GunFight.Data;
@@ -17,6 +19,14 @@ namespace GunFight.AI.Enemy
         [SerializeField] private Transform _eye;
         [SerializeField] private Transform[] _patrolPoints;
         [SerializeField] private LayerMask _obstacleMask;
+
+        [Header("除錯（Play Mode 時自動更新，請勿手動修改）")]
+        [SerializeField] private string _currentBehaviour;
+
+        // 除錯顯示用：本幀走訪出的執行路徑與目前顯示中的路徑，路徑沒變時不重組字串
+        private readonly List<BTNode> _pathBuffer = new List<BTNode>();
+        private readonly List<BTNode> _displayedPath = new List<BTNode>();
+        private readonly StringBuilder _pathBuilder = new StringBuilder();
 
         private NavMeshAgent _agent;
         private Health _health;
@@ -77,6 +87,7 @@ namespace GunFight.AI.Enemy
                 _root.Reset();
 
             _root.Execute();
+            UpdateCurrentBehaviour();
         }
 
         private void OnDestroy()
@@ -92,6 +103,9 @@ namespace GunFight.AI.Enemy
             // 先讓執行中的行為觸發 Exit（此時 NavMeshAgent 仍啟用），再停用導航
             _root.Reset();
 
+            _displayedPath.Clear();
+            _currentBehaviour = "Dead";
+
             if (_agent.isOnNavMesh)
             {
                 _agent.isStopped = true;
@@ -99,6 +113,64 @@ namespace GunFight.AI.Enemy
             }
 
             _agent.enabled = false;
+        }
+
+        /// <summary>
+        /// 從根節點沿著執行中的子節點往下走，把路徑名稱寫入 Inspector 顯示欄位，
+        /// 例如「EnemyRoot > Search > LookAround」。
+        /// </summary>
+        private void UpdateCurrentBehaviour()
+        {
+            _pathBuffer.Clear();
+
+            BTNode node = _root;
+            while (node != null)
+            {
+                _pathBuffer.Add(node);
+                node = GetRunningChild(node);
+            }
+
+            if (IsSamePath(_pathBuffer, _displayedPath))
+                return;
+
+            _displayedPath.Clear();
+            _displayedPath.AddRange(_pathBuffer);
+
+            _pathBuilder.Clear();
+            for (int i = 0; i < _displayedPath.Count; i++)
+            {
+                if (i > 0)
+                    _pathBuilder.Append(" > ");
+
+                _pathBuilder.Append(_displayedPath[i].NodeName);
+            }
+
+            _currentBehaviour = _pathBuilder.ToString();
+        }
+
+        private static BTNode GetRunningChild(BTNode node)
+        {
+            if (node is BTSelect select)
+                return select.RunningNode;
+
+            if (node is BTSequence sequence)
+                return sequence.RunningNode;
+
+            return null;
+        }
+
+        private static bool IsSamePath(List<BTNode> a, List<BTNode> b)
+        {
+            if (a.Count != b.Count)
+                return false;
+
+            for (int i = 0; i < a.Count; i++)
+            {
+                if (a[i] != b[i])
+                    return false;
+            }
+
+            return true;
         }
 
         private void OnDrawGizmosSelected()
