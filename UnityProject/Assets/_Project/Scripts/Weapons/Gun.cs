@@ -6,7 +6,7 @@ using UnityEngine;
 namespace GunFight.Weapons
 {
     /// <summary>
-    /// Hitscan 槍械：由外部呼叫 <see cref="Initialize"/> 注入瞄準起點與持有者後，
+    /// Hitscan 槍械：由外部呼叫 <see cref="Initialize"/> 注入瞄準起點、持有者與備用彈藥後，
     /// 透過 <see cref="TryFire"/> 與 <see cref="TryReload"/> 操作。
     /// </summary>
     public class Gun : MonoBehaviour
@@ -26,11 +26,17 @@ namespace GunFight.Weapons
         private float _nextFireTime;
         private float _reloadEndTime;
 
-        /// <summary>彈匣內目前的子彈數。</summary>
+        /// <summary>槍械的數值設定。</summary>
+        public WeaponData Data => _data;
+
+        /// <summary>備用彈藥；未初始化時為 null。</summary>
+        public AmmoReserve Reserve { get; private set; }
+
+        /// <summary>彈夾內目前的子彈數。</summary>
         public int CurrentAmmo { get; private set; }
 
-        /// <summary>彈匣容量；未指定 WeaponData 時為 0。</summary>
-        public int MagazineSize => _data != null ? _data.MagazineSize : 0;
+        /// <summary>彈夾容量；未指定 WeaponData 時為 0。</summary>
+        public int ClipSize => _data != null ? _data.ClipSize : 0;
 
         /// <summary>是否正在換彈。</summary>
         public bool IsReloading { get; private set; }
@@ -38,7 +44,7 @@ namespace GunFight.Weapons
         /// <summary>是否為全自動武器；未指定 WeaponData 時為 false。</summary>
         public bool IsAutomatic => _data != null && _data.IsAutomatic;
 
-        /// <summary>彈藥數變動時觸發，參數為（目前子彈數, 彈匣容量）。</summary>
+        /// <summary>彈夾內子彈數變動時觸發，參數為（目前子彈數, 彈夾容量）。</summary>
         public event Action<int, int> AmmoChanged;
 
         /// <summary>射線命中任何物體時觸發。</summary>
@@ -54,11 +60,12 @@ namespace GunFight.Weapons
         public event Action ReloadFinished;
 
         /// <summary>
-        /// 注入瞄準起點與持有者，並裝滿彈匣。
+        /// 注入瞄準起點、持有者與備用彈藥，並裝滿彈夾。
         /// </summary>
         /// <param name="aimOrigin">射線起點，沿其 forward 方向射擊。</param>
         /// <param name="owner">持有者，射線會略過其底下的 Collider。</param>
-        public void Initialize(Transform aimOrigin, GameObject owner)
+        /// <param name="reserve">備用彈藥，換彈時從中取出子彈。</param>
+        public void Initialize(Transform aimOrigin, GameObject owner, AmmoReserve reserve)
         {
             if (_data == null)
             {
@@ -72,18 +79,26 @@ namespace GunFight.Weapons
                 return;
             }
 
+            if (reserve == null)
+            {
+                Debug.LogError($"{name}：Gun 未取得 AmmoReserve，無法初始化。", this);
+                return;
+            }
+
             _aimOrigin = aimOrigin;
             _owner = owner;
+            Reserve = reserve;
             _nextFireTime = 0f;
             IsReloading = false;
-            CurrentAmmo = _data.MagazineSize;
+            CurrentAmmo = _data.ClipSize;
             _isInitialized = true;
 
-            AmmoChanged?.Invoke(CurrentAmmo, MagazineSize);
+            AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
         }
 
         /// <summary>
-        /// 嘗試開火。未初始化、換彈中、射速冷卻中或彈匣為空時不射擊；彈匣為空時自動開始換彈。
+        /// 嘗試開火。未初始化、換彈中、射速冷卻中或彈夾為空時不射擊；
+        /// 彈夾為空且仍有備用彈藥時自動開始換彈。
         /// </summary>
         public void TryFire()
         {
@@ -95,7 +110,10 @@ namespace GunFight.Weapons
 
             if (CurrentAmmo <= 0)
             {
-                TryReload();
+                // 沒有備用彈藥時不射擊也不換彈
+                if (Reserve.Current > 0)
+                    TryReload();
+
                 return;
             }
 
@@ -106,20 +124,20 @@ namespace GunFight.Weapons
                 _muzzleFlash.Play();
 
             Fired?.Invoke();
-            AmmoChanged?.Invoke(CurrentAmmo, MagazineSize);
+            AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
 
             Shoot();
         }
 
         /// <summary>
-        /// 嘗試換彈。彈匣未滿且未在換彈時開始換彈，經過 reloadTime 後完成。
+        /// 嘗試換彈。彈夾已滿、換彈中或沒有備用彈藥時不換彈；經過 reloadTime 後完成。
         /// </summary>
         public void TryReload()
         {
             if (!_isInitialized || IsReloading)
                 return;
 
-            if (CurrentAmmo >= MagazineSize)
+            if (CurrentAmmo >= ClipSize || Reserve.Current <= 0)
                 return;
 
             IsReloading = true;
@@ -136,8 +154,10 @@ namespace GunFight.Weapons
                 return;
 
             IsReloading = false;
-            CurrentAmmo = MagazineSize;
-            AmmoChanged?.Invoke(CurrentAmmo, MagazineSize);
+
+            // 從備用彈藥取出補滿彈夾所需的數量，備用不足時只補取得的部分
+            CurrentAmmo += Reserve.Take(ClipSize - CurrentAmmo);
+            AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
             ReloadFinished?.Invoke();
         }
 

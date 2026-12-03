@@ -4,7 +4,10 @@
     "references": [
         "GunFight.Core",
         "GunFight.Combat",
-        "GunFight.Weapons"
+        "GunFight.Weapons",
+        "GunFight.Gameplay",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -96,23 +96,42 @@ namespace GunFight.AI.Enemy
                 _health.Died -= OnDied;
         }
 
+        /// <summary>
+        /// 停止行為樹與 NavMeshAgent，之後不再更新感知與行為。未初始化或已停止時不做任何事。
+        /// </summary>
+        public void Stop()
+        {
+            if (!_isRunning)
+                return;
+
+            Halt();
+            _currentBehaviour = "Stopped";
+        }
+
         private void OnDied()
+        {
+            Halt();
+            _currentBehaviour = "Dead";
+            _agent.enabled = false;
+        }
+
+        /// <summary>
+        /// 停止行為樹並讓 NavMeshAgent 停在原地。
+        /// </summary>
+        private void Halt()
         {
             _isRunning = false;
 
-            // 先讓執行中的行為觸發 Exit（此時 NavMeshAgent 仍啟用），再停用導航
-            _root.Reset();
+            // 先讓執行中的行為觸發 Exit（此時 NavMeshAgent 仍啟用），再停止導航
+            _root?.Reset();
 
             _displayedPath.Clear();
-            _currentBehaviour = "Dead";
 
-            if (_agent.isOnNavMesh)
+            if (_agent.enabled && _agent.isOnNavMesh)
             {
                 _agent.isStopped = true;
                 _agent.ResetPath();
             }
-
-            _agent.enabled = false;
         }
 
         /// <summary>

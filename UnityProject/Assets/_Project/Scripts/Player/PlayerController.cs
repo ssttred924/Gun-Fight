@@ -23,15 +23,20 @@ namespace GunFight.Player
         private Health _health;
         private IPlayerInput _input;
         private bool _isDead;
+        private bool _isControlEnabled = true;
 
         /// <summary>敵人瞄準與追擊的位置。</summary>
         public Transform AimPoint => _aimPoint != null ? _aimPoint : transform;
 
+        /// <summary>玩家持有的槍械；未指定時為 null。</summary>
+        public Gun Gun => _gun;
+
         /// <summary>
-        /// 注入輸入來源、初始化槍械並鎖定游標。輸入來源的生命週期由此元件接管，銷毀時會 Dispose。
+        /// 注入輸入來源與備用彈藥、初始化槍械並鎖定游標。輸入來源的生命週期由此元件接管，銷毀時會 Dispose。
         /// </summary>
         /// <param name="input">玩家輸入來源。</param>
-        public void Initialize(IPlayerInput input)
+        /// <param name="ammoReserve">槍械使用的備用彈藥。</param>
+        public void Initialize(IPlayerInput input, AmmoReserve ammoReserve)
         {
             if (_input != null)
             {
@@ -57,7 +62,7 @@ namespace GunFight.Player
 
                 if (playerCamera != null)
                 {
-                    _gun.Initialize(playerCamera.transform, gameObject);
+                    _gun.Initialize(playerCamera.transform, gameObject, ammoReserve);
                 }
                 else
                 {
@@ -69,12 +74,26 @@ namespace GunFight.Player
                 Debug.LogWarning($"{name}：PlayerController 未指定 Gun。", this);
             }
 
-            _look.SetCursorLocked(true);
+            _look.SetCursorLocked(_isControlEnabled);
+        }
+
+        /// <summary>
+        /// 啟用或停用玩家操控。停用時不處理輸入並解除游標鎖定；啟用時重新鎖定游標（已死亡時不鎖定）。
+        /// </summary>
+        public void SetControlEnabled(bool enabled)
+        {
+            _isControlEnabled = enabled;
+
+            // 尚未 Initialize 時只記錄狀態，鎖定游標留到 Initialize 時處理
+            if (_look == null)
+                return;
+
+            _look.SetCursorLocked(enabled && !_isDead);
         }
 
         private void Update()
         {
-            if (_input == null || _isDead)
+            if (_input == null || _isDead || !_isControlEnabled)
                 return;
 
             _motor.Move(_input.Move, _input.JumpPressed, Time.deltaTime);

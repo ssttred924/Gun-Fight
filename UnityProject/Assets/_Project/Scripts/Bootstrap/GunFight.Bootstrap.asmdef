@@ -6,6 +6,7 @@
         "GunFight.AI.BehaviorTree",
         "GunFight.Data",
         "GunFight.Combat",
+        "GunFight.Gameplay",
         "GunFight.Weapons",
         "GunFight.Player",
         "GunFight.AI.Enemy",

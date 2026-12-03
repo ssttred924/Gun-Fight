@@ -18,8 +18,10 @@ namespace GunFight.Data
         [SerializeField] private bool _isAutomatic = true;
 
         [Header("彈藥")]
-        [SerializeField, Min(1)] private int _magazineSize = 30;
+        [SerializeField, Min(1)] private int _clipSize = 30;
         [SerializeField, Min(0f)] private float _reloadTime = 1.5f;
+        [SerializeField, Min(0)] private int _startingReserveAmmo = 90;
+        [SerializeField, Min(0)] private int _maxReserveAmmo = 180;
 
         /// <summary>每發傷害。</summary>
         public float Damage => _damage;
@@ -27,11 +29,17 @@ namespace GunFight.Data
         /// <summary>每秒射擊次數。</summary>
         public float FireRate => _fireRate;
 
-        /// <summary>彈匣容量。</summary>
-        public int MagazineSize => _magazineSize;
+        /// <summary>彈夾容量。</summary>
+        public int ClipSize => _clipSize;
 
         /// <summary>換彈所需秒數。</summary>
         public float ReloadTime => _reloadTime;
+
+        /// <summary>起始備用彈藥數。</summary>
+        public int StartingReserveAmmo => _startingReserveAmmo;
+
+        /// <summary>備用彈藥上限。</summary>
+        public int MaxReserveAmmo => _maxReserveAmmo;
 
         /// <summary>射程。</summary>
         public float Range => _range;

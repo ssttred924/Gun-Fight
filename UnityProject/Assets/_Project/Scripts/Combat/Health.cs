@@ -11,6 +11,9 @@ namespace GunFight.Combat
         [SerializeField] private float _maxHealth = 100f;
         [SerializeField] private float _currentHealth = 100f;
 
+        /// <summary>最大生命值。</summary>
+        public float MaxHealth => _maxHealth;
+
         /// <summary>目前生命值。</summary>
         public float CurrentHealth { get { return _currentHealth; } }
 
