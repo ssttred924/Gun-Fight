@@ -175,6 +175,7 @@ namespace GunFight.Weapons
             Hit?.Invoke(hit);
 
             IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
+            Debug.Log(hit.transform.name);
 
             if (damageable != null)
                 damageable.TakeDamage(new DamageInfo(_data.Damage, hit.point, direction, _owner));
