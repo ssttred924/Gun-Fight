@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using GunFight.AI.BehaviorTree;
 using GunFight.Combat;
+using GunFight.Core;
 using GunFight.Data;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,6 +13,7 @@ namespace GunFight.AI.Enemy
     /// <summary>
     /// 敵人 AI 的進入點：由外部呼叫 <see cref="Initialize"/> 注入目標後，每幀更新感知與行為樹。
     /// </summary>
+    [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(NavMeshAgent))]
     [RequireComponent(typeof(Health))]
     public class EnemyBrain : MonoBehaviour
@@ -19,6 +22,8 @@ namespace GunFight.AI.Enemy
         [SerializeField] private Transform _eye;
         [SerializeField] private Transform[] _patrolPoints;
         [SerializeField] private LayerMask _obstacleMask;
+        [SerializeField, Min(0f), Tooltip("移動動畫參數的平滑時間（秒）")]
+        private float _moveAnimationDampTime = 0.1f;
 
         [Header("除錯（Play Mode 時自動更新，請勿手動修改）")]
         [SerializeField] private string _currentBehaviour;
@@ -28,12 +33,14 @@ namespace GunFight.AI.Enemy
         private readonly List<BTNode> _displayedPath = new List<BTNode>();
         private readonly StringBuilder _pathBuilder = new StringBuilder();
 
+        private Animator _animator;
         private NavMeshAgent _agent;
         private Health _health;
         private EnemyContext _context;
         private EnemySensor _sensor;
         private BTNode _root;
         private bool _isRunning;
+        
 
         /// <summary>
         /// 建立 AI 所需的物件並開始運作。
@@ -54,6 +61,7 @@ namespace GunFight.AI.Enemy
             }
 
             _agent = GetComponent<NavMeshAgent>();
+            _animator = GetComponent<Animator>();
             _health = GetComponent<Health>();
             _health.Initialize(_data.MaxHealth);
             _health.Died += OnDied;
@@ -87,6 +95,8 @@ namespace GunFight.AI.Enemy
                 _root.Reset();
 
             _root.Execute();
+
+            HandleAnimation();
             UpdateCurrentBehaviour();
         }
 
@@ -132,6 +142,23 @@ namespace GunFight.AI.Enemy
                 _agent.isStopped = true;
                 _agent.ResetPath();
             }
+        }
+
+        /// <summary>
+        /// 控制動畫播放
+        /// 根據目前agent移動計算該是甚麼移動動畫
+        /// Mathf.InverseLerp(a, b, v) 計算的是「v 位在 a 到 b 之間的哪個比例」，結果介於 0～1
+        /// 巡邏速度走路時，Speed 剛好是 0.5，全速追擊時是 1
+        /// </summary>
+        private void HandleAnimation()
+        {
+            float speed = _agent.velocity.magnitude;
+            float animSpeed = speed <= _data.PatrolSpeed
+                ? Mathf.InverseLerp(0f, _data.PatrolSpeed, speed) * 0.5f
+                : 0.5f + Mathf.InverseLerp(_data.PatrolSpeed, _data.ChaseSpeed, speed) * 0.5f;
+
+            _animator.SetFloat(AnimatorParams.Speed, animSpeed, _moveAnimationDampTime, Time.deltaTime);
+            _animator.SetBool(AnimatorParams.IsAttacking, _context.IsAttacking);
         }
 
         /// <summary>
