@@ -5,6 +5,7 @@ using GunFight.AI.BehaviorTree;
 using GunFight.Combat;
 using GunFight.Core;
 using GunFight.Data;
+using GunFight.Weapons;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -22,6 +23,8 @@ namespace GunFight.AI.Enemy
         [SerializeField] private Transform _eye;
         [SerializeField] private Transform[] _patrolPoints;
         [SerializeField] private LayerMask _obstacleMask;
+        [SerializeField] private Gun _gun;
+        [SerializeField] private Transform _aimOrigin;
         [SerializeField, Min(0f), Tooltip("移動動畫參數的平滑時間（秒）")]
         private float _moveAnimationDampTime = 0.1f;
 
@@ -66,15 +69,25 @@ namespace GunFight.AI.Enemy
             _health.Initialize(_data.MaxHealth);
             _health.Died += OnDied;
 
-            // 未指定 eye 時以自身作為視線與射擊起點
+            // 未指定 eye 時以自身作為視線起點
             Transform eyeTransform = _eye != null ? _eye : transform;
 
-            _context = new EnemyContext(transform, _agent, target, _data, _patrolPoints);
+            // 敵人使用無限備用彈藥，彈夾打空時仍會照常換彈
+            if (_gun != null)
+            {
+                _gun.Initialize(_aimOrigin, gameObject, AmmoReserve.CreateInfinite());
+            }
+            else
+            {
+                Debug.LogWarning($"{name}：EnemyBrain 未指定 Gun，將無法射擊。", this);
+            }
+
+            _context = new EnemyContext(transform, _agent, target, _data, _patrolPoints, _gun, _aimOrigin);
             _sensor = new EnemySensor(_context, eyeTransform, _obstacleMask);
 
             _root = EnemyTreeBuilder.Build(
                 _context,
-                new AttackBehaviour(_context, eyeTransform),
+                new AttackBehaviour(_context),
                 new ChaseBehaviour(_context),
                 new MoveToLastKnownBehaviour(_context),
                 new LookAroundBehaviour(_context),

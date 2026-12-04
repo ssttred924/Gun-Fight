@@ -7,13 +7,18 @@ namespace GunFight.Weapons
     /// </summary>
     public class AmmoReserve
     {
-        /// <summary>目前的備用彈藥數。</summary>
-        public int Current { get; private set; }
+        private int _current;
 
-        /// <summary>備用彈藥上限。</summary>
+        /// <summary>是否為無限備用彈藥。</summary>
+        public bool IsInfinite { get; }
+
+        /// <summary>目前的備用彈藥數；無限時為 int.MaxValue。</summary>
+        public int Current => IsInfinite ? int.MaxValue : _current;
+
+        /// <summary>備用彈藥上限；無限時為 int.MaxValue。</summary>
         public int Max { get; }
 
-        /// <summary>數量有變動時觸發，參數為（目前, 上限）。</summary>
+        /// <summary>數量有變動時觸發，參數為（目前, 上限）。無限時不會觸發。</summary>
         public event Action<int, int> Changed;
 
         /// <summary>
@@ -24,25 +29,42 @@ namespace GunFight.Weapons
         public AmmoReserve(int initial, int max)
         {
             Max = Math.Max(0, max);
-            Current = Math.Max(0, Math.Min(initial, Max));
+            _current = Math.Max(0, Math.Min(initial, Max));
+        }
+
+        private AmmoReserve()
+        {
+            IsInfinite = true;
+            Max = int.MaxValue;
+        }
+
+        /// <summary>
+        /// 建立無限備用彈藥：Take 一律取得要求的數量，Add 不做任何事。
+        /// </summary>
+        public static AmmoReserve CreateInfinite()
+        {
+            return new AmmoReserve();
         }
 
         /// <summary>
         /// 取出不超過目前數量的子彈。
         /// </summary>
         /// <param name="requested">想取出的數量；小於等於 0 時不做任何事。</param>
-        /// <returns>實際取出的數量。</returns>
+        /// <returns>實際取出的數量；無限時等於 requested。</returns>
         public int Take(int requested)
         {
             if (requested <= 0)
                 return 0;
 
-            int taken = Math.Min(requested, Current);
+            if (IsInfinite)
+                return requested;
+
+            int taken = Math.Min(requested, _current);
 
             if (taken > 0)
             {
-                Current -= taken;
-                Changed?.Invoke(Current, Max);
+                _current -= taken;
+                Changed?.Invoke(_current, Max);
             }
 
             return taken;
@@ -52,18 +74,18 @@ namespace GunFight.Weapons
         /// 加入子彈，總數不超過上限。
         /// </summary>
         /// <param name="amount">想加入的數量；小於等於 0 時不做任何事。</param>
-        /// <returns>實際加入的數量。</returns>
+        /// <returns>實際加入的數量；無限時為 0。</returns>
         public int Add(int amount)
         {
-            if (amount <= 0)
+            if (amount <= 0 || IsInfinite)
                 return 0;
 
-            int added = Math.Min(amount, Max - Current);
+            int added = Math.Min(amount, Max - _current);
 
             if (added > 0)
             {
-                Current += added;
-                Changed?.Invoke(Current, Max);
+                _current += added;
+                Changed?.Invoke(_current, Max);
             }
 
             return added;

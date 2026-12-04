@@ -1,36 +1,47 @@
 using GunFight.AI.BehaviorTree;
-using GunFight.Combat;
+using GunFight.Weapons;
 using UnityEngine;
 
 namespace GunFight.AI.Enemy
 {
     /// <summary>
-    /// 攻擊：停止移動、轉向目標，依 fireRate 從 eye 朝目標 Raycast，命中 IDamageable 時造成傷害。
+    /// 攻擊：停止移動並轉向目標，以「瞄準 → 點放 → 停頓 → 點放…」的節奏透過 Gun 射擊。
+    /// 各階段以計時器推進，不使用 Coroutine。
     /// </summary>
     public class AttackBehaviour
     {
+        private enum Phase
+        {
+            // 發現目標後等待 reactionTime 才開第一槍
+            Aiming,
+
+            // 連續射擊直到本次點放的發數用完
+            Bursting,
+
+            // 兩次點放之間的停頓
+            Pausing
+        }
+
         private readonly EnemyContext _context;
-        private readonly Transform _eye;
-        private float _fireCooldown;
+        private Phase _phase;
+        private float _phaseTimer;
+        private int _shotsRemaining;
 
         /// <summary>
         /// 建立攻擊行為。
         /// </summary>
-        /// <param name="context">敵人狀態資料。</param>
-        /// <param name="eye">射擊起點。</param>
-        public AttackBehaviour(EnemyContext context, Transform eye)
+        /// <param name="context">敵人狀態資料，射擊使用其中的 Gun 與 AimOrigin。</param>
+        public AttackBehaviour(EnemyContext context)
         {
             _context = context;
-            _eye = eye;
         }
 
         /// <summary>
-        /// 進入攻擊：停止移動並標記為攻擊中。
+        /// 進入攻擊：停止移動、標記為攻擊中，並從瞄準階段開始。
         /// </summary>
         public void Enter()
         {
             _context.IsAttacking = true;
-            _fireCooldown = 0f;
 
             if (_context.Agent.isOnNavMesh)
             {
@@ -38,30 +49,58 @@ namespace GunFight.AI.Enemy
                 _context.Agent.ResetPath();
             }
 
+            _phase = Phase.Aiming;
+            _phaseTimer = _context.Data.ReactionTime;
+
             FaceTarget();
+            AimAtTarget();
         }
 
         /// <summary>
-        /// 每幀轉向目標，冷卻結束時射擊。
+        /// 每幀轉向並瞄準目標，再依目前階段推進射擊節奏。
         /// </summary>
         public void Update(BTAction action)
         {
             FaceTarget();
+            AimAtTarget();
 
-            if (_context.Data.FireRate <= 0f)
+            Gun gun = _context.Gun;
+
+            if (gun == null || !gun.IsInitialized)
                 return;
 
-            _fireCooldown -= Time.deltaTime;
-
-            if (_fireCooldown <= 0f)
+            switch (_phase)
             {
-                Fire();
-                _fireCooldown = 1f /_context.Data.FireRate;
+                case Phase.Aiming:
+                    _phaseTimer -= Time.deltaTime;
+
+                    if (_phaseTimer <= 0f)
+                        StartBurst();
+                    break;
+
+                case Phase.Bursting:
+                    // 換彈中只等待，不消耗本次點放的發數
+                    if (gun.IsReloading)
+                        break;
+
+                    if (gun.TryFire())
+                        _shotsRemaining--;
+
+                    if (_shotsRemaining <= 0)
+                        StartPause();
+                    break;
+
+                case Phase.Pausing:
+                    _phaseTimer -= Time.deltaTime;
+
+                    if (_phaseTimer <= 0f)
+                        StartBurst();
+                    break;
             }
         }
 
         /// <summary>
-        /// 離開攻擊：取消攻擊中標記並恢復移動。
+        /// 離開攻擊：取消攻擊中標記、恢復移動並重置階段。
         /// </summary>
         public void Exit()
         {
@@ -69,6 +108,29 @@ namespace GunFight.AI.Enemy
 
             if (_context.Agent.isOnNavMesh)
                 _context.Agent.isStopped = false;
+
+            _phase = Phase.Aiming;
+            _phaseTimer = 0f;
+            _shotsRemaining = 0;
+        }
+
+        private void StartBurst()
+        {
+            int min = _context.Data.BurstCountMin;
+            int max = Mathf.Max(min, _context.Data.BurstCountMax);
+
+            // Random.Range 的 int 版本不含上限，因此加 1 讓 max 也可能被選到
+            _shotsRemaining = Random.Range(min, max + 1);
+            _phase = Phase.Bursting;
+        }
+
+        private void StartPause()
+        {
+            float min = _context.Data.BurstPauseMin;
+            float max = Mathf.Max(min, _context.Data.BurstPauseMax);
+
+            _phaseTimer = Random.Range(min, max);
+            _phase = Phase.Pausing;
         }
 
         private void FaceTarget()
@@ -89,22 +151,12 @@ namespace GunFight.AI.Enemy
                 _context.Agent.angularSpeed * Time.deltaTime);
         }
 
-        private void Fire()
+        private void AimAtTarget()
         {
-            if (_context.Target == null)
+            if (_context.AimOrigin == null || _context.Target == null)
                 return;
 
-            Vector3 origin = _eye.position;
-            Vector3 direction = (_context.Target.position - origin).normalized;
-
-            if (!Physics.Raycast(origin, direction, out RaycastHit hit, _context.Data.ViewDistance,
-                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-                return;
-
-            IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
-
-            if (damageable != null)
-                damageable.TakeDamage(new DamageInfo(_context.Data.Damage, hit.point, direction, _context.Self.gameObject));
+            _context.AimOrigin.LookAt(_context.Target.position);
         }
     }
 }

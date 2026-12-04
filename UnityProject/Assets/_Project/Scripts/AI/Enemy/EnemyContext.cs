@@ -1,4 +1,5 @@
 using GunFight.Data;
+using GunFight.Weapons;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -24,6 +25,12 @@ namespace GunFight.AI.Enemy
         /// <summary>巡邏點（依序走訪）。</summary>
         public Transform[] PatrolPoints { get; }
 
+        /// <summary>敵人持有的槍械；未指定時為 null。</summary>
+        public Gun Gun { get; }
+
+        /// <summary>槍械的瞄準起點，攻擊時會朝向目標。</summary>
+        public Transform AimOrigin { get; }
+
         /// <summary>是否看得到目標（含 sightMemoryTime 的記憶時間）。</summary>
         public bool CanSeeTarget { get; set; }
 
@@ -39,13 +46,16 @@ namespace GunFight.AI.Enemy
         /// <summary>
         /// 建立敵人 AI 狀態資料。
         /// </summary>
-        public EnemyContext(Transform self, NavMeshAgent agent, Transform target, EnemyData data, Transform[] patrolPoints)
+        public EnemyContext(Transform self, NavMeshAgent agent, Transform target, EnemyData data,
+            Transform[] patrolPoints, Gun gun, Transform aimOrigin)
         {
             Self = self;
             Agent = agent;
             Target = target;
             Data = data;
             PatrolPoints = patrolPoints ?? new Transform[0];
+            Gun = gun;
+            AimOrigin = aimOrigin;
         }
     }
 }

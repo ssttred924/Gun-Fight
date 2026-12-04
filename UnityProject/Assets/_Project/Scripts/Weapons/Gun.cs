@@ -16,18 +16,19 @@ namespace GunFight.Weapons
 
         [SerializeField] private WeaponData _data;
         [SerializeField] private LayerMask _hitMask = Physics.DefaultRaycastLayers;
-        [SerializeField] private ParticleSystem _muzzleFlash;
 
         private readonly RaycastHit[] _hitBuffer = new RaycastHit[MaxRaycastHits];
 
         private Transform _aimOrigin;
         private GameObject _owner;
-        private bool _isInitialized;
         private float _nextFireTime;
         private float _reloadEndTime;
 
         /// <summary>槍械的數值設定。</summary>
         public WeaponData Data => _data;
+
+        /// <summary>是否已完成初始化。</summary>
+        public bool IsInitialized { get; private set; }
 
         /// <summary>備用彈藥；未初始化時為 null。</summary>
         public AmmoReserve Reserve { get; private set; }
@@ -91,7 +92,7 @@ namespace GunFight.Weapons
             _nextFireTime = 0f;
             IsReloading = false;
             CurrentAmmo = _data.ClipSize;
-            _isInitialized = true;
+            IsInitialized = true;
 
             AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
         }
@@ -100,13 +101,14 @@ namespace GunFight.Weapons
         /// 嘗試開火。未初始化、換彈中、射速冷卻中或彈夾為空時不射擊；
         /// 彈夾為空且仍有備用彈藥時自動開始換彈。
         /// </summary>
-        public void TryFire()
+        /// <returns>實際射出子彈時為 true。</returns>
+        public bool TryFire()
         {
-            if (!_isInitialized || IsReloading)
-                return;
+            if (!IsInitialized || IsReloading)
+                return false;
 
             if (Time.time < _nextFireTime)
-                return;
+                return false;
 
             if (CurrentAmmo <= 0)
             {
@@ -114,19 +116,17 @@ namespace GunFight.Weapons
                 if (Reserve.Current > 0)
                     TryReload();
 
-                return;
+                return false;
             }
 
             CurrentAmmo--;
             _nextFireTime = _data.FireRate > 0f ? Time.time + 1f / _data.FireRate : float.PositiveInfinity;
 
-            if (_muzzleFlash != null)
-                _muzzleFlash.Play();
-
             Fired?.Invoke();
             AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
 
             Shoot();
+            return true;
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace GunFight.Weapons
         /// </summary>
         public void TryReload()
         {
-            if (!_isInitialized || IsReloading)
+            if (!IsInitialized || IsReloading)
                 return;
 
             if (CurrentAmmo >= ClipSize || Reserve.Current <= 0)

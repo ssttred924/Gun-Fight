@@ -5,6 +5,7 @@
         "GunFight.Core",
         "GunFight.Combat",
         "GunFight.Data",
+        "GunFight.Weapons",
         "GunFight.AI.BehaviorTree"
     ],
     "includePlatforms": [],

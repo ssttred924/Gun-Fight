@@ -23,8 +23,11 @@ namespace GunFight.Data
 
         [Header("攻擊")]
         [SerializeField, Min(0f)] private float _attackRange = 12f;
-        [SerializeField, Min(0f)] private float _damage = 10f;
-        [SerializeField, Min(0f)] private float _fireRate = 2f;
+        [SerializeField, Min(0f)] private float _reactionTime = 0.4f;
+        [SerializeField, Min(1)] private int _burstCountMin = 2;
+        [SerializeField, Min(1)] private int _burstCountMax = 4;
+        [SerializeField, Min(0f)] private float _burstPauseMin = 0.4f;
+        [SerializeField, Min(0f)] private float _burstPauseMax = 1f;
 
         [Header("搜索")]
         [SerializeField, Min(0f)] private float _lookAroundDuration = 4f;
@@ -47,11 +50,20 @@ namespace GunFight.Data
         /// <summary>攻擊距離。</summary>
         public float AttackRange => _attackRange;
 
-        /// <summary>每發傷害。</summary>
-        public float Damage => _damage;
+        /// <summary>發現目標到第一次開火的延遲秒數。</summary>
+        public float ReactionTime => _reactionTime;
 
-        /// <summary>每秒射擊次數。</summary>
-        public float FireRate => _fireRate;
+        /// <summary>每次點放的最少發數（含）。</summary>
+        public int BurstCountMin => _burstCountMin;
+
+        /// <summary>每次點放的最多發數（含）。</summary>
+        public int BurstCountMax => _burstCountMax;
+
+        /// <summary>點放之間的最短停頓秒數。</summary>
+        public float BurstPauseMin => _burstPauseMin;
+
+        /// <summary>點放之間的最長停頓秒數。</summary>
+        public float BurstPauseMax => _burstPauseMax;
 
         /// <summary>抵達最後目擊位置後環顧四周的秒數。</summary>
         public float LookAroundDuration => _lookAroundDuration;
