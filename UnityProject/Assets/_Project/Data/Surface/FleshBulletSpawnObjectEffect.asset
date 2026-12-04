@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81e357fe5be8784eb7975a639a0c00e, type: 3}
   m_Name: FleshBulletSpawnObjectEffect
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.SpawnObjectEffect
-  _prefab: {fileID: 0}
+  _prefab: {fileID: 1026642433091512, guid: ed67c2cb8e3a7fb418c6fbb1b001dce2, type: 3}
   _probability: 1
   _randomizeRotation: 0
   _randomizedRotationMultiplier: {x: 0, y: 0, z: 0}

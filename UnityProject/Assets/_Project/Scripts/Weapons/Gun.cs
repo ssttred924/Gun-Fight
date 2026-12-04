@@ -173,7 +173,6 @@ namespace GunFight.Weapons
                 return new ShotInfo(origin, direction, origin + direction * _data.Range, false, default);
 
             IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
-            Debug.Log(hit.transform.name);
 
             if (damageable != null)
                 damageable.TakeDamage(new DamageInfo(_data.Damage, hit.point, direction, _owner));

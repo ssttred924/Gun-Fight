@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e839b16dc0008143b726c3390bf4dc5, type: 3}
   m_Name: WeaponData
   m_EditorClassIdentifier: GunFight.Data::GunFight.Data.WeaponData
-  _damage: 20
+  _damage: 1
   _range: 100
   _fireRate: 10
   _spreadAngle: 1
   _isAutomatic: 1
-  _magazineSize: 30
+  _clipSize: 30
   _reloadTime: 1.5
+  _startingReserveAmmo: 90
+  _maxReserveAmmo: 180

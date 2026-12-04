@@ -180,7 +180,7 @@ Transform:
   m_GameObject: {fileID: 59323963}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.19, z: 0.68}
+  m_LocalPosition: {x: 0.24, y: -0.33, z: 0.68}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -277,7 +277,7 @@ MonoBehaviour:
   _trailSpeed: 200
   _poolDefaultCapacity: 10
   _poolMaxSize: 50
-  _impactType: {fileID: 0}
+  _impactType: {fileID: 11400000, guid: 2975160ee2fadb443b9c895bfa2738b3, type: 2}
   _impactPrefab: {fileID: 0}
   _impactLifetime: 2
 --- !u!64 &59323966
@@ -628,7 +628,7 @@ MonoBehaviour:
   _player: {fileID: 1252141894}
   _enemies:
   - {fileID: 3727266600140250216}
-  _surfaceCatalog: {fileID: 0}
+  _surfaceCatalog: {fileID: 11400000, guid: 4babddce35a581544a9c1c725591a69c, type: 2}
   _healthBarView: {fileID: 1349664449}
   _ammoView: {fileID: 1349664451}
   _enemyCounterView: {fileID: 1349664450}
@@ -2265,7 +2265,7 @@ MonoBehaviour:
   _trailSpeed: 200
   _poolDefaultCapacity: 10
   _poolMaxSize: 50
-  _impactType: {fileID: 0}
+  _impactType: {fileID: 11400000, guid: 2975160ee2fadb443b9c895bfa2738b3, type: 2}
   _impactPrefab: {fileID: 0}
   _impactLifetime: 2
 --- !u!1 &786858717
@@ -7798,6 +7798,7 @@ GameObject:
   - component: {fileID: 3727266600140250217}
   - component: {fileID: 3727266600140250216}
   - component: {fileID: 3727266600140250219}
+  - component: {fileID: 3727266600140250220}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -9330,6 +9331,19 @@ CapsuleCollider:
   m_Height: 1.8478391
   m_Direction: 1
   m_Center: {x: 0, y: 0.92266333, z: 0}
+--- !u!114 &3727266600140250220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3724687116559003467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41dde3fcb3efbeb4490978a686935ace, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.ObjectMaterialInfo
+  materialType: 3
 --- !u!4 &3727268794266221629
 Transform:
   m_ObjectHideFlags: 0

@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bec2cd05a828e4847b869902f6a4acde, type: 3}
   m_Name: FleshBulletSurfaceEffect
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.SurfaceEffect
-  _spawnObjectEffects: []
+  _spawnObjectEffects:
+  - {fileID: 11400000, guid: 7e98aefca6a6f92498d271d2bb5ede64, type: 2}
   _playAudioEffects: []
