@@ -29,7 +29,7 @@ namespace GunFight.UI
             if (_gun == null)
                 return;
 
-            _gun.Hit += OnHit;
+            _gun.Fired += OnFired;
         }
 
         private void Update()
@@ -51,14 +51,15 @@ namespace GunFight.UI
         private void Unbind()
         {
             if (_gun != null)
-                _gun.Hit -= OnHit;
+                _gun.Fired -= OnFired;
 
             _gun = null;
         }
 
-        private void OnHit(RaycastHit hit)
+        private void OnFired(ShotInfo info)
         {
-            if (hit.collider.GetComponentInParent<IDamageable>() == null)
+            // 只有命中可受傷的物體才顯示
+            if (!info.HasHit || info.Hit.collider.GetComponentInParent<IDamageable>() == null)
                 return;
 
             _hideTimer = _showDuration;

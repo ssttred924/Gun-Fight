@@ -48,11 +48,8 @@ namespace GunFight.Weapons
         /// <summary>彈夾內子彈數變動時觸發，參數為（目前子彈數, 彈夾容量）。</summary>
         public event Action<int, int> AmmoChanged;
 
-        /// <summary>射線命中任何物體時觸發。</summary>
-        public event Action<RaycastHit> Hit;
-
-        /// <summary>每次開火時觸發（不論是否命中）。</summary>
-        public event Action Fired;
+        /// <summary>每射出一發觸發一次（不論是否命中），參數為該發的射擊結果。傷害在觸發前已計算完成。</summary>
+        public event Action<ShotInfo> Fired;
 
         /// <summary>開始換彈時觸發。</summary>
         public event Action ReloadStarted;
@@ -122,10 +119,10 @@ namespace GunFight.Weapons
             CurrentAmmo--;
             _nextFireTime = _data.FireRate > 0f ? Time.time + 1f / _data.FireRate : float.PositiveInfinity;
 
-            Fired?.Invoke();
+            ShotInfo shot = Shoot();
+            Fired?.Invoke(shot);
             AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
 
-            Shoot();
             return true;
         }
 
@@ -161,7 +158,10 @@ namespace GunFight.Weapons
             ReloadFinished?.Invoke();
         }
 
-        private void Shoot()
+        /// <summary>
+        /// 發射一條射線並立即計算傷害，回傳該發的射擊結果。
+        /// </summary>
+        private ShotInfo Shoot()
         {
             Vector3 origin = _aimOrigin.position;
             Vector3 direction = GetSpreadDirection();
@@ -170,15 +170,15 @@ namespace GunFight.Weapons
                 QueryTriggerInteraction.Ignore);
 
             if (!TryGetNearestHit(hitCount, out RaycastHit hit))
-                return;
-
-            Hit?.Invoke(hit);
+                return new ShotInfo(origin, direction, origin + direction * _data.Range, false, default);
 
             IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
             Debug.Log(hit.transform.name);
 
             if (damageable != null)
                 damageable.TakeDamage(new DamageInfo(_data.Damage, hit.point, direction, _owner));
+
+            return new ShotInfo(origin, direction, hit.point, true, hit);
         }
 
         /// <summary>
