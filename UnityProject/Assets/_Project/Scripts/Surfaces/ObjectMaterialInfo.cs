@@ -11,6 +11,8 @@ namespace GunFight.Surfaces
         Metal,
         Stone,
         Flesh,
+        Grass,
+        Sand,
         Armed
     }
 
