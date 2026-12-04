@@ -75,7 +75,6 @@ namespace GunFight.Weapons
 
         private void OnReloadFinished()
         {
-            Debug.Log($"ReloadFinished {Time.frameCount}");
             PlayReloadClip(_reloadFinishClip);
         }
 
@@ -92,7 +91,7 @@ namespace GunFight.Weapons
 
             // 開火時會隨機改變音高，換彈音效以原始音高播放
             _audioSource.pitch = 1f;
-            _audioSource.PlayOneShot(clip);
+            _audioSource.PlayOneShot(clip, 0.5f);
         }
     }
 }

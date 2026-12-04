@@ -18,6 +18,7 @@ MonoBehaviour:
   _spreadAngle: 1
   _isAutomatic: 1
   _clipSize: 30
-  _reloadTime: 1.5
+  _reloadTime: 0.75
+  _readyTimeAfterReload: 0.2
   _startingReserveAmmo: 90
   _maxReserveAmmo: 180

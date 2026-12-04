@@ -23,6 +23,7 @@ namespace GunFight.Bootstrap
 
         [Header("UI")]
         [SerializeField] private HealthBarView _healthBarView;
+        [SerializeField] private DamageVignetteView _damageVignetteView;
         [SerializeField] private AmmoView _ammoView;
         [SerializeField] private EnemyCounterView _enemyCounterView;
         [SerializeField] private HitMarkerView _hitMarkerView;
@@ -133,6 +134,9 @@ namespace GunFight.Bootstrap
         {
             if (_healthBarView != null)
                 _healthBarView.Bind(playerHealth);
+
+            if (_damageVignetteView != null)
+                _damageVignetteView.Bind(playerHealth);
 
             if (_ammoView != null)
                 _ammoView.Bind(_player.Gun);

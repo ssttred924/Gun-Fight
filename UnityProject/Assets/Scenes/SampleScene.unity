@@ -164,6 +164,8 @@ GameObject:
   - component: {fileID: 59323966}
   - component: {fileID: 59323969}
   - component: {fileID: 59323965}
+  - component: {fileID: 59323971}
+  - component: {fileID: 59323970}
   m_Layer: 0
   m_Name: SM_Wep_Rifle_Assault_01
   m_TagString: Untagged
@@ -375,6 +377,124 @@ MonoBehaviour:
   _hitMask:
     serializedVersion: 2
     m_Bits: 183
+--- !u!82 &59323970
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59323963}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &59323971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59323963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0c8c43c75952d44aba3f62762b0f57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Weapons::GunFight.Weapons.GunAudio
+  _fireClips:
+  - {fileID: 8300000, guid: 0bd6aada0a43ba747bbf46c47d2f5b24, type: 3}
+  - {fileID: 8300000, guid: 2e4eb52b27484764ba42a37bb44b519f, type: 3}
+  - {fileID: 8300000, guid: 0a926fdecc547cf48bb95ee33f9fe95d, type: 3}
+  _firePitchRange: {x: 0.95, y: 1.05}
+  _fireVolumeRange: {x: 0.4, y: 0.5}
+  _reloadStartClip: {fileID: 8300000, guid: e64e1b7acaa20214a9bb1eb649199267, type: 3}
+  _reloadFinishClip: {fileID: 8300000, guid: c4403a87f7594d747ab73e3f2016dcf8, type: 3}
+  _dryFireClip: {fileID: 8300000, guid: 542ef7ffbd981e9458298ad309326591, type: 3}
 --- !u!4 &76177628 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8131408870511950982, guid: f7769018d8fdbb248b324e8c7d305bbb, type: 3}
@@ -630,6 +750,7 @@ MonoBehaviour:
   - {fileID: 3727266600140250216}
   _surfaceCatalog: {fileID: 11400000, guid: 4babddce35a581544a9c1c725591a69c, type: 2}
   _healthBarView: {fileID: 1349664449}
+  _damageVignetteView: {fileID: 832575520}
   _ammoView: {fileID: 1349664451}
   _enemyCounterView: {fileID: 1349664450}
   _hitMarkerView: {fileID: 1349664448}
@@ -2057,6 +2178,8 @@ GameObject:
   - component: {fileID: 769096305}
   - component: {fileID: 769096304}
   - component: {fileID: 769096308}
+  - component: {fileID: 769096310}
+  - component: {fileID: 769096309}
   m_Layer: 0
   m_Name: SM_Wep_Rifle_Assault_01
   m_TagString: Untagged
@@ -2102,7 +2225,7 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: e6246eb6a19c3bb498047249296e65fc, type: 2}
   _hitMask:
     serializedVersion: 2
-    m_Bits: 183
+    m_Bits: 119
 --- !u!64 &769096305
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2268,6 +2391,124 @@ MonoBehaviour:
   _impactType: {fileID: 11400000, guid: 2975160ee2fadb443b9c895bfa2738b3, type: 2}
   _impactPrefab: {fileID: 0}
   _impactLifetime: 2
+--- !u!82 &769096309
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769096302}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.05
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 5
+  MaxDistance: 60
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &769096310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769096302}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0c8c43c75952d44aba3f62762b0f57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Weapons::GunFight.Weapons.GunAudio
+  _fireClips:
+  - {fileID: 8300000, guid: 0bd6aada0a43ba747bbf46c47d2f5b24, type: 3}
+  - {fileID: 8300000, guid: 2e4eb52b27484764ba42a37bb44b519f, type: 3}
+  - {fileID: 8300000, guid: 0a926fdecc547cf48bb95ee33f9fe95d, type: 3}
+  _firePitchRange: {x: 0.95, y: 1.05}
+  _fireVolumeRange: {x: 0.4, y: 0.5}
+  _reloadStartClip: {fileID: 8300000, guid: e64e1b7acaa20214a9bb1eb649199267, type: 3}
+  _reloadFinishClip: {fileID: 8300000, guid: c4403a87f7594d747ab73e3f2016dcf8, type: 3}
+  _dryFireClip: {fileID: 8300000, guid: 542ef7ffbd981e9458298ad309326591, type: 3}
 --- !u!1 &786858717
 GameObject:
   m_ObjectHideFlags: 0
@@ -2504,6 +2745,7 @@ GameObject:
   m_Component:
   - component: {fileID: 832575519}
   - component: {fileID: 832575518}
+  - component: {fileID: 832575520}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -2543,6 +2785,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &832575520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832575517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2590968213a264790f52ba5851ad95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.UI::GunFight.UI.DamageVignetteView
+  _flashColor: {r: 1, g: 0, b: 0, a: 1}
+  _flashDuration: 0.5
+  _flashIntensityMin: 0.25
+  _flashIntensityMax: 0.5
+  _fullFlashDamageRatio: 0.25
+  _lowHealthThreshold: 0.3
+  _lowHealthIntensity: 0.3
 --- !u!1 &881303670
 GameObject:
   m_ObjectHideFlags: 0
@@ -3087,6 +3348,8 @@ GameObject:
   - component: {fileID: 1252141896}
   - component: {fileID: 1252141895}
   - component: {fileID: 1252141894}
+  - component: {fileID: 1252141904}
+  - component: {fileID: 1252141903}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -3274,6 +3537,121 @@ Transform:
   - {fileID: 1609765888}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1252141903
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252141893}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1252141904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252141893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 700e9472b19178849a2eed11546d80d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Player::GunFight.Player.PlayerHurtAudio
+  _hurtClips:
+  - {fileID: 8300000, guid: 3c701157702511c44a546c5ac8f47827, type: 3}
+  _hurtPitchRange: {x: 0.95, y: 1.05}
+  _hurtVolumeRange: {x: 0.9, y: 1}
+  _hurtMinInterval: 0.15
+  _deathClip: {fileID: 0}
 --- !u!1 &1290106585
 GameObject:
   m_ObjectHideFlags: 0
@@ -3498,7 +3876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GunFight.UI::GunFight.UI.HitMarkerView
   _marker: {fileID: 943811527}
-  _showDuration: 0.15
+  _showDuration: 0.09
 --- !u!114 &1349664449
 MonoBehaviour:
   m_ObjectHideFlags: 0
