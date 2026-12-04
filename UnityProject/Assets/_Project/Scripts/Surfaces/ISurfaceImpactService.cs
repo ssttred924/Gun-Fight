@@ -14,6 +14,7 @@ namespace GunFight.Surfaces
         /// <param name="point">命中點。</param>
         /// <param name="normal">命中面的法線。</param>
         /// <param name="impact">命中類型。</param>
-        void HandleImpact(Collider collider, Vector3 point, Vector3 normal, ImpactType impact);
+        /// <param name="volumeScale">音量倍率，與音效本身的隨機音量相乘。</param>
+        void HandleImpact(Collider collider, Vector3 point, Vector3 normal, ImpactType impact, float volumeScale = 1f);
     }
 }

@@ -100,17 +100,25 @@ namespace GunFight.Bootstrap
         }
 
         /// <summary>
-        /// 將表面特效服務注入玩家槍上的 GunEffects。
+        /// 將表面特效服務注入玩家槍上的 GunEffects，以及玩家身上所有的 FootstepEmitter。
         /// </summary>
         private void InjectImpactService()
         {
-            if (_impactService == null || _player.Gun == null)
+            if (_impactService == null)
                 return;
 
-            GunEffects gunEffects = _player.Gun.GetComponent<GunEffects>();
+            if (_player.Gun != null)
+            {
+                GunEffects gunEffects = _player.Gun.GetComponent<GunEffects>();
 
-            if (gunEffects != null)
-                gunEffects.SetImpactService(_impactService);
+                if (gunEffects != null)
+                    gunEffects.SetImpactService(_impactService);
+            }
+
+            foreach (FootstepEmitter footstepEmitter in _player.GetComponentsInChildren<FootstepEmitter>())
+            {
+                footstepEmitter.SetImpactService(_impactService);
+            }
         }
 
         private void OnDestroy()

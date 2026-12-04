@@ -2799,9 +2799,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: GunFight.UI::GunFight.UI.DamageVignetteView
   _flashColor: {r: 1, g: 0, b: 0, a: 1}
   _flashDuration: 0.5
-  _flashIntensityMin: 0.25
+  _flashIntensityMin: 0.5
   _flashIntensityMax: 0.5
-  _fullFlashDamageRatio: 0.25
+  _fullFlashDamageRatio: 1
   _lowHealthThreshold: 0.3
   _lowHealthIntensity: 0.3
 --- !u!1 &881303670
@@ -3349,6 +3349,7 @@ GameObject:
   - component: {fileID: 1252141895}
   - component: {fileID: 1252141894}
   - component: {fileID: 1252141904}
+  - component: {fileID: 1252141905}
   - component: {fileID: 1252141903}
   m_Layer: 6
   m_Name: Player
@@ -3649,9 +3650,35 @@ MonoBehaviour:
   _hurtClips:
   - {fileID: 8300000, guid: 3c701157702511c44a546c5ac8f47827, type: 3}
   _hurtPitchRange: {x: 0.95, y: 1.05}
-  _hurtVolumeRange: {x: 0.9, y: 1}
+  _hurtVolumeRange: {x: 0.3, y: 0.5}
   _hurtMinInterval: 0.15
   _deathClip: {fileID: 0}
+--- !u!114 &1252141905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252141893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1fd951f38825874f9c0b703ca953069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.FootstepEmitter
+  _impactType: {fileID: 11400000, guid: 113b9dfa2d4327a44b6d4663c53bf0cc, type: 2}
+  _useDistanceTrigger: 1
+  _strideLength: 1.6
+  _minSpeed: 0.5
+  _rayOrigin: {fileID: 0}
+  _rayUpOffset: 0.4
+  _rayLength: 1.6
+  _groundMask:
+    serializedVersion: 2
+    m_Bits: 256
+  _minVolume: 0.5
+  _maxVolume: 1
+  _speedForMaxVolume: 6
+  _landingMinAirTime: 0.3
 --- !u!1 &1290106585
 GameObject:
   m_ObjectHideFlags: 0
@@ -4474,7 +4501,8 @@ GameObject:
   - component: {fileID: 1935161194}
   - component: {fileID: 1935161193}
   - component: {fileID: 1935161197}
-  m_Layer: 0
+  - component: {fileID: 1935161198}
+  m_Layer: 8
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4607,6 +4635,19 @@ MonoBehaviour:
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: eb1c24cd236a52d46a7d77ef0e319182, type: 2}
   m_BuildHeightMesh: 0
+--- !u!114 &1935161198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1935161192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41dde3fcb3efbeb4490978a686935ace, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.ObjectMaterialInfo
+  materialType: 0
 --- !u!1 &1945852924
 GameObject:
   m_ObjectHideFlags: 0
@@ -8183,7 +8224,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &3724694037896212559
 GameObject:
   m_ObjectHideFlags: 0

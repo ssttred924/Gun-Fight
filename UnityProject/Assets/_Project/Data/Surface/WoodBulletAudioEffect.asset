@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2132f8658e903a4e80aa9a608d826f8, type: 3}
-  m_Name: WoodAudioEffect
+  m_Name: WoodBulletAudioEffect
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.PlayAudioEffect
   _audioSourcePrefab: {fileID: 1178505552016205072, guid: 4bdb6bf63731cd441a681f0b53e07511, type: 3}
   _audioClips:

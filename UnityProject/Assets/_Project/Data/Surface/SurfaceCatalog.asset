@@ -15,4 +15,6 @@ MonoBehaviour:
   _surfaces:
   - _surface: {fileID: 11400000, guid: 041c9a9f266bdd34bb2b2e4538922f4b, type: 2}
     _materialType: 3
+  - _surface: {fileID: 11400000, guid: 5295207b422aec944899b4fabe7553d6, type: 2}
+    _materialType: 0
   _defaultSurface: {fileID: 11400000, guid: 8bfdbc278a97b4a45aaf3d077c2fd427, type: 2}

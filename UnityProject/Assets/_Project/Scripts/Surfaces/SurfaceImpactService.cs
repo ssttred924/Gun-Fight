@@ -59,7 +59,7 @@ namespace GunFight.Surfaces
         }
 
         /// <inheritdoc />
-        public void HandleImpact(Collider collider, Vector3 point, Vector3 normal, ImpactType impact)
+        public void HandleImpact(Collider collider, Vector3 point, Vector3 normal, ImpactType impact, float volumeScale = 1f)
         {
             if (_isDisposed || collider == null)
                 return;
@@ -69,7 +69,7 @@ namespace GunFight.Surfaces
             if (surface == null)
                 return;
 
-            PlayImpact(surface, impact, point, normal, 1f);
+            PlayImpact(surface, impact, point, normal, volumeScale);
         }
 
         /// <summary>

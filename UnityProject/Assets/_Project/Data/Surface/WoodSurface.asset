@@ -15,3 +15,5 @@ MonoBehaviour:
   _impactTypeEffects:
   - _impactType: {fileID: 11400000, guid: 2975160ee2fadb443b9c895bfa2738b3, type: 2}
     _surfaceEffect: {fileID: 11400000, guid: 3f6cd402dcb31804cb874689c309de69, type: 2}
+  - _impactType: {fileID: 11400000, guid: 113b9dfa2d4327a44b6d4663c53bf0cc, type: 2}
+    _surfaceEffect: {fileID: 11400000, guid: 4fb677160d5d1364080e480809eabb04, type: 2}
