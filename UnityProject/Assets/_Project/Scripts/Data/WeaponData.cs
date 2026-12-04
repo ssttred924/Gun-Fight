@@ -20,6 +20,7 @@ namespace GunFight.Data
         [Header("彈藥")]
         [SerializeField, Min(1)] private int _clipSize = 30;
         [SerializeField, Min(0f)] private float _reloadTime = 1.5f;
+        [SerializeField, Min(0f)] private float _readyTimeAfterReload = 0.2f;
         [SerializeField, Min(0)] private int _startingReserveAmmo = 90;
         [SerializeField, Min(0)] private int _maxReserveAmmo = 180;
 
@@ -34,6 +35,9 @@ namespace GunFight.Data
 
         /// <summary>換彈所需秒數。</summary>
         public float ReloadTime => _reloadTime;
+
+        /// <summary>換彈完成後不能開火的時間（秒），讓上膛音效不被槍聲蓋過。</summary>
+        public float ReadyTimeAfterReload => _readyTimeAfterReload;
 
         /// <summary>起始備用彈藥數。</summary>
         public int StartingReserveAmmo => _startingReserveAmmo;

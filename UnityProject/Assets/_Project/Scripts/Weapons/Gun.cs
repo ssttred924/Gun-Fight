@@ -24,6 +24,7 @@ namespace GunFight.Weapons
         private float _nextFireTime;
         private float _nextDryFireTime;
         private float _reloadEndTime;
+        private float _readyTime;
 
         /// <summary>槍械的數值設定。</summary>
         public WeaponData Data => _data;
@@ -42,6 +43,9 @@ namespace GunFight.Weapons
 
         /// <summary>是否正在換彈。</summary>
         public bool IsReloading { get; private set; }
+
+        /// <summary>是否可以開火：未在換彈中，且換彈完成後的準備時間已結束。</summary>
+        public bool IsReady => !IsReloading && Time.time >= _readyTime;
 
         /// <summary>是否為全自動武器；未指定 WeaponData 時為 false。</summary>
         public bool IsAutomatic => _data != null && _data.IsAutomatic;
@@ -94,6 +98,7 @@ namespace GunFight.Weapons
             Reserve = reserve;
             _nextFireTime = 0f;
             _nextDryFireTime = 0f;
+            _readyTime = 0f;
             IsReloading = false;
             CurrentAmmo = _data.ClipSize;
             IsInitialized = true;
@@ -102,13 +107,14 @@ namespace GunFight.Weapons
         }
 
         /// <summary>
-        /// 嘗試開火。未初始化、換彈中、射速冷卻中或彈夾為空時不射擊；
+        /// 嘗試開火。未初始化、換彈中、換彈後準備時間內、射速冷卻中或彈夾為空時不射擊；
         /// 彈夾為空且仍有備用彈藥時自動開始換彈，沒有備用彈藥時觸發 DryFired。
         /// </summary>
         /// <returns>實際射出子彈時為 true。</returns>
         public bool TryFire()
         {
-            if (!IsInitialized || IsReloading)
+            // 換彈中與準備時間內直接返回，也不觸發 DryFired
+            if (!IsInitialized || !IsReady)
                 return false;
 
             if (Time.time < _nextFireTime)
@@ -184,6 +190,9 @@ namespace GunFight.Weapons
                 return;
 
             IsReloading = false;
+
+            // 換彈完成後開始準備時間，期間不能開火，避免槍聲蓋過上膛音效
+            _readyTime = Time.time + _data.ReadyTimeAfterReload;
 
             // 從備用彈藥取出補滿彈夾所需的數量，備用不足時只補取得的部分
             CurrentAmmo += Reserve.Take(ClipSize - CurrentAmmo);
