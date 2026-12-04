@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.Surface
   _impactTypeEffects:
   - _impactType: {fileID: 11400000, guid: 2975160ee2fadb443b9c895bfa2738b3, type: 2}
-    _surfaceEffect: {fileID: 11400000, guid: 3f6cd402dcb31804cb874689c309de69, type: 2}
+    _surfaceEffect: {fileID: 11400000, guid: 717f4fbc837735d498c9f8dfe6d8f44f, type: 2}

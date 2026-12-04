@@ -22,6 +22,7 @@ namespace GunFight.Weapons
         private Transform _aimOrigin;
         private GameObject _owner;
         private float _nextFireTime;
+        private float _nextDryFireTime;
         private float _reloadEndTime;
 
         /// <summary>槍械的數值設定。</summary>
@@ -50,6 +51,11 @@ namespace GunFight.Weapons
 
         /// <summary>每射出一發觸發一次（不論是否命中），參數為該發的射擊結果。傷害在觸發前已計算完成。</summary>
         public event Action<ShotInfo> Fired;
+
+        /// <summary>
+        /// 彈夾與備用彈藥都空了仍嘗試開火時觸發（空膛）。觸發間隔不小於射速間隔。
+        /// </summary>
+        public event Action DryFired;
 
         /// <summary>開始換彈時觸發。</summary>
         public event Action ReloadStarted;
@@ -87,6 +93,7 @@ namespace GunFight.Weapons
             _owner = owner;
             Reserve = reserve;
             _nextFireTime = 0f;
+            _nextDryFireTime = 0f;
             IsReloading = false;
             CurrentAmmo = _data.ClipSize;
             IsInitialized = true;
@@ -96,7 +103,7 @@ namespace GunFight.Weapons
 
         /// <summary>
         /// 嘗試開火。未初始化、換彈中、射速冷卻中或彈夾為空時不射擊；
-        /// 彈夾為空且仍有備用彈藥時自動開始換彈。
+        /// 彈夾為空且仍有備用彈藥時自動開始換彈，沒有備用彈藥時觸發 DryFired。
         /// </summary>
         /// <returns>實際射出子彈時為 true。</returns>
         public bool TryFire()
@@ -109,21 +116,47 @@ namespace GunFight.Weapons
 
             if (CurrentAmmo <= 0)
             {
-                // 沒有備用彈藥時不射擊也不換彈
                 if (Reserve.Current > 0)
+                {
                     TryReload();
+                }
+                else
+                {
+                    TryDryFire();
+                }
 
                 return false;
             }
 
             CurrentAmmo--;
-            _nextFireTime = _data.FireRate > 0f ? Time.time + 1f / _data.FireRate : float.PositiveInfinity;
+            _nextFireTime = GetNextShotTime();
 
             ShotInfo shot = Shoot();
             Fired?.Invoke(shot);
             AmmoChanged?.Invoke(CurrentAmmo, ClipSize);
 
             return true;
+        }
+
+        /// <summary>
+        /// 觸發空膛事件，間隔不小於射速間隔，避免自動武器按住扳機時每幀觸發。
+        /// 使用獨立的計時，不影響實際射擊的冷卻。
+        /// </summary>
+        private void TryDryFire()
+        {
+            if (Time.time < _nextDryFireTime)
+                return;
+
+            _nextDryFireTime = GetNextShotTime();
+            DryFired?.Invoke();
+        }
+
+        /// <summary>
+        /// 以目前時間加上射速間隔（1 / fireRate）計算下一次可觸發的時間；fireRate 為 0 時不再觸發。
+        /// </summary>
+        private float GetNextShotTime()
+        {
+            return _data.FireRate > 0f ? Time.time + 1f / _data.FireRate : float.PositiveInfinity;
         }
 
         /// <summary>

@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc9f7e148830b3243816cd8eb8f3412c, type: 3}
-  m_Name: FleshBulletImpactType
+  m_Name: BulletImpactType
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.ImpactType

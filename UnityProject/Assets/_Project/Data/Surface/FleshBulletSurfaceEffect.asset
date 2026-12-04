@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.SurfaceEffect
   _spawnObjectEffects:
   - {fileID: 11400000, guid: 7e98aefca6a6f92498d271d2bb5ede64, type: 2}
-  _playAudioEffects: []
+  _playAudioEffects:
+  - {fileID: 11400000, guid: d9852f81f5731834a8dca1364f28efd8, type: 2}
