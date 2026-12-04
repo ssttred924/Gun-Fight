@@ -10,7 +10,8 @@
         "GunFight.Weapons",
         "GunFight.Player",
         "GunFight.AI.Enemy",
-        "GunFight.UI"
+        "GunFight.UI",
+        "GunFight.Surfaces"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -3,7 +3,9 @@
     "rootNamespace": "GunFight.Gameplay",
     "references": [
         "GunFight.Core",
-        "GunFight.Combat"
+        "GunFight.Combat",
+        "GunFight.Weapons",
+        "GunFight.Surfaces"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

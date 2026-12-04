@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5af47007eef86f47b7779631a3eaecf, type: 3}
+  m_Name: FleshSurface
+  m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.Surface
+  _impactTypeEffects:
+  - _impactType: {fileID: 11400000, guid: 2975160ee2fadb443b9c895bfa2738b3, type: 2}
+    _surfaceEffect: {fileID: 11400000, guid: 3f6cd402dcb31804cb874689c309de69, type: 2}

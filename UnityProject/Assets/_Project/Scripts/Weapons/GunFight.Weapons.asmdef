@@ -4,7 +4,8 @@
     "references": [
         "GunFight.Core",
         "GunFight.Combat",
-        "GunFight.Data"
+        "GunFight.Data",
+        "GunFight.Surfaces"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

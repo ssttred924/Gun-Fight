@@ -18,6 +18,7 @@ Gun-Fight：Unity 6000.3.12f1 第一人稱射擊遊戲（面試作品），敵�
   - `Weapons/`：槍械、射擊、彈藥
   - `Combat/`：生命值、傷害介面
   - `Gameplay/`：遊戲規則與流程（勝負判定）
+  - `Surfaces/`：表面材質判斷與命中特效
   - `AI/BehaviorTree/`：通用行為樹框架（不依賴任何遊戲邏輯）
   - `AI/Enemy/`：敵人專用的 Action / Condition 節點
   - `UI/`

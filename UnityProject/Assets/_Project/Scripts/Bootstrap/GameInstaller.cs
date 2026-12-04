@@ -3,6 +3,7 @@ using GunFight.AI.Enemy;
 using GunFight.Combat;
 using GunFight.Gameplay;
 using GunFight.Player;
+using GunFight.Surfaces;
 using GunFight.UI;
 using GunFight.Weapons;
 using UnityEngine;
@@ -18,6 +19,7 @@ namespace GunFight.Bootstrap
     {
         [SerializeField] private PlayerController _player;
         [SerializeField] private EnemyBrain[] _enemies;
+        [SerializeField] private SurfaceCatalog _surfaceCatalog;
 
         [Header("UI")]
         [SerializeField] private HealthBarView _healthBarView;
@@ -27,9 +29,20 @@ namespace GunFight.Bootstrap
         [SerializeField] private ResultPanelView _resultPanelView;
 
         private MatchFlow _matchFlow;
+        private SurfaceImpactService _impactService;
 
         private void Awake()
         {
+            // 0. 建立表面特效服務；未指定 SurfaceCatalog 時不建立，命中改用 GunEffects 自己的 impactPrefab
+            if (_surfaceCatalog != null)
+            {
+                _impactService = new SurfaceImpactService(_surfaceCatalog);
+            }
+            else
+            {
+                Debug.LogWarning($"{name}：GameInstaller 未指定 SurfaceCatalog，不使用表面特效服務。", this);
+            }
+
             if (_player == null)
             {
                 Debug.LogError($"{name}：GameInstaller 未指定 PlayerController，無法組裝場景。", this);
@@ -45,6 +58,7 @@ namespace GunFight.Bootstrap
 
             // 3. 初始化玩家（槍械與游標鎖定在其中完成）
             _player.Initialize(input, ammoReserve);
+            InjectImpactService();
 
             // 4. 以玩家的瞄準點作為敵人的目標，同時收集敵人的生命值
             List<Health> enemyHealths = new List<Health>();
@@ -84,10 +98,27 @@ namespace GunFight.Bootstrap
             return new AmmoReserve(gun.Data.StartingReserveAmmo, gun.Data.MaxReserveAmmo);
         }
 
+        /// <summary>
+        /// 將表面特效服務注入玩家槍上的 GunEffects。
+        /// </summary>
+        private void InjectImpactService()
+        {
+            if (_impactService == null || _player.Gun == null)
+                return;
+
+            GunEffects gunEffects = _player.Gun.GetComponent<GunEffects>();
+
+            if (gunEffects != null)
+                gunEffects.SetImpactService(_impactService);
+        }
+
         private void OnDestroy()
         {
             if (_resultPanelView != null)
                 _resultPanelView.RestartRequested -= OnRestartRequested;
+
+            _impactService?.Dispose();
+            _impactService = null;
 
             if (_matchFlow == null)
                 return;

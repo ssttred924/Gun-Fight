@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GunFight.Surfaces;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.Rendering;
@@ -7,7 +8,7 @@ namespace GunFight.Weapons
 {
     /// <summary>
     /// 槍械特效：開火時播放槍口火光，並從槍口射出一條子彈軌跡飛向彈道終點，
-    /// 抵達後生成彈著特效並淡出。軌跡以物件池重複使用，以 Update 推進，不使用 Coroutine。
+    /// 抵達後播放彈著特效（有注入表面特效服務時交給服務）並淡出。軌跡以物件池重複使用，以 Update 推進，不使用 Coroutine。
     /// 所有特效欄位皆為選用；未指定 trailMaterial 時不產生軌跡。
     /// </summary>
     [RequireComponent(typeof(Gun))]
@@ -48,6 +49,9 @@ namespace GunFight.Weapons
         [SerializeField, Min(1)] private int _poolMaxSize = 50;
 
         [Header("彈著")]
+        [Tooltip("交給表面特效服務的命中類型。")]
+        [SerializeField] private ImpactType _impactType;
+        [Tooltip("未注入表面特效服務時才使用。")]
         [SerializeField] private GameObject _impactPrefab;
         [SerializeField, Min(0f)] private float _impactLifetime = 2f;
 
@@ -55,10 +59,19 @@ namespace GunFight.Weapons
         private readonly List<ActiveTrail> _fadingTrails = new List<ActiveTrail>();
 
         private Gun _gun;
+        private ISurfaceImpactService _impactService;
         private ObjectPool<TrailRenderer> _trailPool;
         private Transform _trailContainer;
 
         private Transform MuzzleTransform => _muzzle != null ? _muzzle : transform;
+
+        /// <summary>
+        /// 注入表面特效服務；注入後命中時改由服務依材質播放特效，不再使用 impactPrefab。
+        /// </summary>
+        public void SetImpactService(ISurfaceImpactService service)
+        {
+            _impactService = service;
+        }
 
         private void Awake()
         {
@@ -181,7 +194,17 @@ namespace GunFight.Weapons
 
         private void SpawnImpact(ShotInfo shot, Vector3 position)
         {
-            if (!shot.HasHit || _impactPrefab == null)
+            if (!shot.HasHit)
+                return;
+
+            // 有表面特效服務時交給服務依材質處理
+            if (_impactService != null)
+            {
+                _impactService.HandleImpact(shot.Hit.collider, position, shot.Hit.normal, _impactType);
+                return;
+            }
+
+            if (_impactPrefab == null)
                 return;
 
             // 特效的 forward 沿著命中面的法線，朝外
