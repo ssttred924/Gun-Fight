@@ -14,6 +14,9 @@ namespace GunFight.Core
         /// <summary>本幀的視角位移量。</summary>
         Vector2 Look { get; }
 
+        /// <summary>奔跑鍵是否在本幀按下。</summary>
+        bool RunPressed { get; }
+
         /// <summary>跳躍鍵是否在本幀按下。</summary>
         bool JumpPressed { get; }
 

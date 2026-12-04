@@ -96,7 +96,7 @@ namespace GunFight.Player
             if (_input == null || _isDead || !_isControlEnabled)
                 return;
 
-            _motor.Move(_input.Move, _input.JumpPressed, Time.deltaTime);
+            _motor.Move(_input.Move, _input.RunPressed, _input.JumpPressed, Time.deltaTime);
             _look.Look(_input.Look);
 
             if (_gun == null)

@@ -12,6 +12,7 @@ namespace GunFight.Player
         private readonly InputActionMap _map;
         private readonly InputAction _move;
         private readonly InputAction _look;
+        private readonly InputAction _run;
         private readonly InputAction _jump;
         private readonly InputAction _fire;
         private readonly InputAction _reload;
@@ -37,6 +38,7 @@ namespace GunFight.Player
             _look.AddBinding("<Mouse>/delta");
             _look.AddBinding("<Gamepad>/rightStick");
 
+            _run = _map.AddAction("Run", InputActionType.Button, "<Keyboard>/leftShift");
             _jump = _map.AddAction("Jump", InputActionType.Button, "<Keyboard>/space");
             _fire = _map.AddAction("Fire", InputActionType.Button, "<Mouse>/leftButton");
             _reload = _map.AddAction("Reload", InputActionType.Button, "<Keyboard>/r");
@@ -47,6 +49,9 @@ namespace GunFight.Player
 
         /// <inheritdoc />
         public Vector2 Look => _look.ReadValue<Vector2>();
+
+        /// <inheritdoc />
+        public bool RunPressed => _run.IsPressed();
 
         /// <inheritdoc />
         public bool JumpPressed => _jump.WasPressedThisFrame();

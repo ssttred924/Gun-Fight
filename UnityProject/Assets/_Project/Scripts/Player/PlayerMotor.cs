@@ -12,6 +12,7 @@ namespace GunFight.Player
         private const float GroundedVerticalVelocity = -2f;
 
         [SerializeField, Min(0f)] private float _moveSpeed = 5f;
+        [SerializeField, Min(0f)] private float _runSpeed = 7.5f;
         [SerializeField, Min(0f)] private float _jumpHeight = 1.2f;
         [Tooltip("重力加速度，負值代表向下。")]
         [SerializeField] private float _gravity = -20f;
@@ -30,7 +31,7 @@ namespace GunFight.Player
         /// <param name="input">移動方向（x：左右，y：前後），以自身朝向為基準。</param>
         /// <param name="jump">本幀是否要求跳躍；只在著地時生效。</param>
         /// <param name="deltaTime">本幀經過的秒數。</param>
-        public void Move(Vector2 input, bool jump, float deltaTime)
+        public void Move(Vector2 input, bool run, bool jump, float deltaTime)
         {
             bool isGrounded = _controller.isGrounded;
 
@@ -44,7 +45,15 @@ namespace GunFight.Player
             _verticalVelocity += _gravity * deltaTime;
 
             Vector3 horizontal = transform.right * input.x + transform.forward * input.y;
-            horizontal = Vector3.ClampMagnitude(horizontal, 1f) * _moveSpeed;
+
+            if (!run)
+            {
+                horizontal = Vector3.ClampMagnitude(horizontal, 1f) * _moveSpeed;
+            }
+            else
+            {
+                horizontal = Vector3.ClampMagnitude(horizontal, 1f) * _runSpeed;
+            }
 
             Vector3 velocity = horizontal + Vector3.up * _verticalVelocity;
             _controller.Move(velocity * deltaTime);
