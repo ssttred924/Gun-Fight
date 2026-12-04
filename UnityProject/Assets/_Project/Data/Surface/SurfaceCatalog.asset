@@ -17,4 +17,14 @@ MonoBehaviour:
     _materialType: 3
   - _surface: {fileID: 11400000, guid: 5295207b422aec944899b4fabe7553d6, type: 2}
     _materialType: 0
+  - _surface: {fileID: 11400000, guid: 56e03d562717fce4d8e8811ac88e00dc, type: 2}
+    _materialType: 2
+  - _surface: {fileID: 11400000, guid: 7bca7c83c5576084392aeb4a97d7a28e, type: 2}
+    _materialType: 4
+  - _surface: {fileID: 11400000, guid: 372e2ad3cb2289645ac40b12be1f804b, type: 2}
+    _materialType: 5
+  - _surface: {fileID: 11400000, guid: f7806a077fa6fa149a0de9adc0dab722, type: 2}
+    _materialType: 1
+  - _surface: {fileID: 11400000, guid: eb3030810642e78448de9be95f1f059d, type: 2}
+    _materialType: 6
   _defaultSurface: {fileID: 11400000, guid: 8bfdbc278a97b4a45aaf3d077c2fd427, type: 2}

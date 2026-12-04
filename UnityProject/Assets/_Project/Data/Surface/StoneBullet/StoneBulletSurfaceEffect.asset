@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: StoneBulletSurfaceEffect
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.SurfaceEffect
   _spawnObjectEffects:
-  - {fileID: 11400000, guid: 8d2f8a4ee8ac34b4d8c3b8eab27c5773, type: 2}
+  - {fileID: 11400000, guid: 5327f0d3ed184084188bb04d4ef064ac, type: 2}
   _playAudioEffects:
-  - {fileID: 11400000, guid: 4f2a2363e190fc74bb70294b6a8cb700, type: 2}
+  - {fileID: 11400000, guid: 274264fefc3a0014e8e79f766467a3a3, type: 2}

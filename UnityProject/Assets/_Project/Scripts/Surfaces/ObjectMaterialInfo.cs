@@ -13,6 +13,7 @@ namespace GunFight.Surfaces
         Flesh,
         Grass,
         Sand,
+        Water,
         Armed
     }
 

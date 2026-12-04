@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.PlayAudioEffect
   _audioSourcePrefab: {fileID: 1178505552016205072, guid: 4bdb6bf63731cd441a681f0b53e07511, type: 3}
   _audioClips:
-  - {fileID: 8300000, guid: 316b7fb1f548bb84f8857c374a986444, type: 3}
+  - {fileID: 8300000, guid: 15c332c0bb968a64d88dcbcaf347ef38, type: 3}
+  - {fileID: 8300000, guid: 42d474330b3053c4ba93f3c120cf5fc7, type: 3}
+  - {fileID: 8300000, guid: a1b5771ecdf918442bd23316a15450a1, type: 3}
+  - {fileID: 8300000, guid: 287119a68cdf7e94abf60deed603632c, type: 3}
+  - {fileID: 8300000, guid: 26b1272ac14cdef43b665a1f541c8aac, type: 3}
+  - {fileID: 8300000, guid: 69fd867b67e34aa488b31887d2a19c85, type: 3}
+  - {fileID: 8300000, guid: 0c83de0ff11099c49898bfdd3059648d, type: 3}
+  - {fileID: 8300000, guid: 300a4f5b6b4191c47bc4226100e812dd, type: 3}
+  - {fileID: 8300000, guid: 66a223f94bce5684396c9716263c71ac, type: 3}
+  - {fileID: 8300000, guid: 4042c6422299b21408a3a3df0db0fce7, type: 3}
   _volumeRange: {x: 0.05, y: 0.1}
   _audioMinDistance: 1
   _audioMaxDistance: 300

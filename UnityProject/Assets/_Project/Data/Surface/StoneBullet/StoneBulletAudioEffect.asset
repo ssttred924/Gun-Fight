@@ -14,7 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.PlayAudioEffect
   _audioSourcePrefab: {fileID: 1178505552016205072, guid: 4bdb6bf63731cd441a681f0b53e07511, type: 3}
   _audioClips:
-  - {fileID: 8300000, guid: 4d74e9b8799fc5445999efe969d022b8, type: 3}
+  - {fileID: 8300000, guid: 0ad59d0b9675d824a812ae4af7be1494, type: 3}
+  - {fileID: 8300000, guid: 7d562699e3bb9504e9cf922e9335d980, type: 3}
+  - {fileID: 8300000, guid: f4a36ecba5c8b1f47b13a93d879a33d3, type: 3}
+  - {fileID: 8300000, guid: 23c22c52dfa4bcb4e8a7907290caaa98, type: 3}
+  - {fileID: 8300000, guid: 6a3ec5793b9029a4f89fa2f62af9f8e9, type: 3}
+  - {fileID: 8300000, guid: 65828cf23d55cf045881caec0111cfb2, type: 3}
+  - {fileID: 8300000, guid: b2cc1783afcb93941ac7b90cade15351, type: 3}
+  - {fileID: 8300000, guid: cf2eac4196b55e44badc7586d56feef9, type: 3}
+  - {fileID: 8300000, guid: 7ffbf5090084fd64280ba97f72090a44, type: 3}
+  - {fileID: 8300000, guid: f6deafc88a88cb54a9c5060c2970cbf1, type: 3}
+  - {fileID: 8300000, guid: 021370e2341628c4cb486a3872e93aad, type: 3}
+  - {fileID: 8300000, guid: adb1ca866e0c75e4bafc5f3927a31d87, type: 3}
+  - {fileID: 8300000, guid: de5a27bfad0b9ef4e8a489b2dfca127b, type: 3}
+  - {fileID: 8300000, guid: 3f193f1a155547542890d8022bcb5904, type: 3}
+  - {fileID: 8300000, guid: 1f31bbe71ac1afc418dfeb8eeca8f4e0, type: 3}
+  - {fileID: 8300000, guid: 4b005920455493246a54441f743c0f18, type: 3}
+  - {fileID: 8300000, guid: b29b17613813a674bb47c4b2f5f77a37, type: 3}
+  - {fileID: 8300000, guid: 1f3ba58597bf5094a88365628d329878, type: 3}
+  - {fileID: 8300000, guid: 076b7e4468305e34e8c151bbb526fc7e, type: 3}
   _volumeRange: {x: 0, y: 1}
   _audioMinDistance: 1
   _audioMaxDistance: 15

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2132f8658e903a4e80aa9a608d826f8, type: 3}
+  m_Name: WaterBulletAudioEffect
+  m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.PlayAudioEffect
+  _audioSourcePrefab: {fileID: 1178505552016205072, guid: 4bdb6bf63731cd441a681f0b53e07511, type: 3}
+  _audioClips:
+  - {fileID: 8300000, guid: a8f02a425b960d645916d2ddf9a32e13, type: 3}
+  - {fileID: 8300000, guid: ea8690218fe311b45bc2d04303a51222, type: 3}
+  - {fileID: 8300000, guid: 2b187362b4ddc15488dc697d1d59f64b, type: 3}
+  - {fileID: 8300000, guid: f33323605fe36ac45a789c632825fcd6, type: 3}
+  - {fileID: 8300000, guid: 02fddcd1d7da5b640ab37f71e74da526, type: 3}
+  - {fileID: 8300000, guid: 8583d6f66b3f88b4580e9756aeda7483, type: 3}
+  - {fileID: 8300000, guid: 50c4edbc7f43ca94b966b44c8a770ebc, type: 3}
+  - {fileID: 8300000, guid: 423ee7dbc82a48a4b99fe8f22ed32196, type: 3}
+  - {fileID: 8300000, guid: c8eddc1a3c1c1224e8d28fac4d60d472, type: 3}
+  - {fileID: 8300000, guid: 93a8375b2b5d8b04e83848c2adf227e1, type: 3}
+  - {fileID: 8300000, guid: 1e53aeeedda81774f873b60dce5e6209, type: 3}
+  - {fileID: 8300000, guid: 9df0aa600b5e0fa49bd9e20b986f2425, type: 3}
+  - {fileID: 8300000, guid: 3c6313e73da90f44fa8163f7c3b6aa6c, type: 3}
+  - {fileID: 8300000, guid: 44851d745446d0c4f8d245d3e4e7d197, type: 3}
+  - {fileID: 8300000, guid: a1c4994263cd797429e0201d5a2126b3, type: 3}
+  - {fileID: 8300000, guid: 76971299904a5c24588d1600e9c6366c, type: 3}
+  - {fileID: 8300000, guid: 1db66fb977faedd4cb51b6ebd7198d5b, type: 3}
+  - {fileID: 8300000, guid: c952420ec151caa4497ed0912888a168, type: 3}
+  _volumeRange: {x: 0, y: 1}
+  _audioMinDistance: 1
+  _audioMaxDistance: 15
+  _rolloffCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -1
+      outSlope: -1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1
+      outSlope: -1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
