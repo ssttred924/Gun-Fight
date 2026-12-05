@@ -42,7 +42,8 @@ namespace GunFight.AI.Enemy
         private EnemyContext _context;
         private EnemySensor _sensor;
         private BTNode _root;
-        private bool _isRunning;
+        // AI 是否運作中：Initialize 後為 true，Stop 或死亡後為 false
+        private bool _isActive;
         
 
         /// <summary>
@@ -94,12 +95,12 @@ namespace GunFight.AI.Enemy
                 new PatrolBehaviour(_context),
                 new WanderBehaviour(_context));
 
-            _isRunning = true;
+            _isActive = true;
         }
 
         private void Update()
         {
-            if (!_isRunning)
+            if (!_isActive)
                 return;
 
             _sensor.Tick(Time.deltaTime);
@@ -125,7 +126,7 @@ namespace GunFight.AI.Enemy
         /// </summary>
         public void Stop()
         {
-            if (!_isRunning)
+            if (!_isActive)
                 return;
 
             Halt();
@@ -137,6 +138,7 @@ namespace GunFight.AI.Enemy
             Halt();
             _currentBehaviour = "Dead";
             _agent.enabled = false;
+            _animator.SetBool(AnimatorParams.IsDead, true);
         }
 
         /// <summary>
@@ -144,7 +146,7 @@ namespace GunFight.AI.Enemy
         /// </summary>
         private void Halt()
         {
-            _isRunning = false;
+            _isActive = false;
 
             // 先讓執行中的行為觸發 Exit（此時 NavMeshAgent 仍啟用），再停止導航
             _root?.Reset();

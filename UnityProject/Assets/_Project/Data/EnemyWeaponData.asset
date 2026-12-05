@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e839b16dc0008143b726c3390bf4dc5, type: 3}
+  m_Name: EnemyWeaponData
+  m_EditorClassIdentifier: GunFight.Data::GunFight.Data.WeaponData
+  _damage: 10
+  _range: 100
+  _fireRate: 10
+  _spreadAngle: 5
+  _isAutomatic: 1
+  _clipSize: 30
+  _reloadTime: 0.75
+  _readyTimeAfterReload: 0.2
+  _startingReserveAmmo: 90
+  _maxReserveAmmo: 180
