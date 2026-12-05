@@ -43,6 +43,15 @@ namespace GunFight.AI.Enemy
         /// <summary>是否正在攻擊（由 AttackBehaviour 的 Enter / Exit 設定）。</summary>
         public bool IsAttacking { get; set; }
 
+        /// <summary>是否被噪音或攻擊吸引注意。</summary>
+        public bool HasAttention { get; set; }
+
+        /// <summary>吸引注意的位置。</summary>
+        public Vector3 AttentionPosition { get; set; }
+
+        /// <summary>有新的刺激進來時為 true，供注意行為重新轉向與計時。</summary>
+        public bool AttentionRefreshed { get; set; }
+
         /// <summary>
         /// 建立敵人 AI 狀態資料。
         /// </summary>
@@ -56,6 +65,20 @@ namespace GunFight.AI.Enemy
             PatrolPoints = patrolPoints ?? new Transform[0];
             Gun = gun;
             AimOrigin = aimOrigin;
+        }
+
+        /// <summary>
+        /// 以指定位置吸引注意。只在看不到目標、也沒有最後目擊位置時生效，否則不做任何事。
+        /// </summary>
+        /// <param name="position">吸引注意的位置。</param>
+        public void TryAttract(Vector3 position)
+        {
+            if (CanSeeTarget || HasLastKnownPosition)
+                return;
+
+            HasAttention = true;
+            AttentionPosition = position;
+            AttentionRefreshed = true;
         }
     }
 }

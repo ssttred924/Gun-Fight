@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using GunFight.AI.Enemy;
 using GunFight.Combat;
+using GunFight.Core;
 using GunFight.Gameplay;
 using GunFight.Player;
 using GunFight.Surfaces;
@@ -61,17 +62,31 @@ namespace GunFight.Bootstrap
             _player.Initialize(input, ammoReserve);
             InjectImpactService();
 
-            // 4. 以玩家的瞄準點作為敵人的目標，同時收集敵人的生命值
+            // 3-1. 建立噪音頻道，讓玩家的開槍與腳步能吸引敵人注意
+            NoiseBus noiseBus = new NoiseBus();
+            PlayerNoiseEmitter playerNoiseEmitter = _player.GetComponent<PlayerNoiseEmitter>();
+
+            if (playerNoiseEmitter != null)
+            {
+                playerNoiseEmitter.Initialize(noiseBus);
+            }
+            else
+            {
+                Debug.LogWarning($"{name}：玩家身上沒有 PlayerNoiseEmitter，玩家不會發出噪音。", this);
+            }
+
+            // 4. 以玩家的瞄準點作為敵人的目標並注入噪音頻道，同時收集敵人的生命值
             List<Health> enemyHealths = new List<Health>();
 
             if (_enemies != null)
             {
                 foreach (EnemyBrain enemy in _enemies)
                 {
+                    // 已被 Destroy 的敵人直接略過
                     if (enemy == null)
                         continue;
 
-                    enemy.Initialize(_player.AimPoint);
+                    enemy.Initialize(_player.AimPoint, noiseBus);
                     enemyHealths.Add(enemy.GetComponent<Health>());
                 }
             }

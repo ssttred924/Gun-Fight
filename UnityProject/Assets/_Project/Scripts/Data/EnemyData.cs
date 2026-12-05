@@ -26,6 +26,13 @@ namespace GunFight.Data
         [SerializeField, Range(0f, 360f)] private float _viewAngle = 110f;
         [SerializeField, Min(0f)] private float _sightMemoryTime = 0.3f;
 
+        [Header("注意（聽到噪音或受到攻擊時）")]
+        [SerializeField, Min(0f)] private float _hearingRange = 15f;
+        [SerializeField, Min(0f), Tooltip("轉向注意點的速度（度／秒）")]
+        private float _attentionTurnSpeed = 540f;
+        [SerializeField, Min(0f), Tooltip("轉到位後注視的秒數")]
+        private float _attentionDuration = 3f;
+
         [Header("攻擊")]
         [SerializeField, Min(0f)] private float _attackRange = 12f;
         [SerializeField, Min(0f)] private float _reactionTime = 0.4f;
@@ -87,5 +94,14 @@ namespace GunFight.Data
 
         /// <summary>遊走抵達目標點後休息的最長秒數。</summary>
         public float WanderRestMax => _wanderRestMax;
+
+        /// <summary>聽得到噪音的距離。</summary>
+        public float HearingRange => _hearingRange;
+
+        /// <summary>轉向注意點的速度（度／秒）。</summary>
+        public float AttentionTurnSpeed => _attentionTurnSpeed;
+
+        /// <summary>轉向注意點後注視的秒數。</summary>
+        public float AttentionDuration => _attentionDuration;
     }
 }

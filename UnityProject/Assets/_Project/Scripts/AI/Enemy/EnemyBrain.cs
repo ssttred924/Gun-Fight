@@ -42,6 +42,7 @@ namespace GunFight.AI.Enemy
         private EnemyContext _context;
         private EnemySensor _sensor;
         private BTNode _root;
+        private INoiseBus _noiseBus;
         // AI 是否運作中：Initialize 後為 true，Stop 或死亡後為 false
         private bool _isActive;
         
@@ -50,7 +51,8 @@ namespace GunFight.AI.Enemy
         /// 建立 AI 所需的物件並開始運作。
         /// </summary>
         /// <param name="target">追擊與攻擊的目標。</param>
-        public void Initialize(Transform target)
+        /// <param name="noiseBus">聆聽噪音的頻道；null 時聽不到噪音。</param>
+        public void Initialize(Transform target, INoiseBus noiseBus)
         {
             if (_root != null)
             {
@@ -69,6 +71,18 @@ namespace GunFight.AI.Enemy
             _health = GetComponent<Health>();
             _health.Initialize(_data.MaxHealth);
             _health.Died += OnDied;
+            _health.Damaged += OnDamaged;
+
+            _noiseBus = noiseBus;
+
+            if (_noiseBus != null)
+            {
+                _noiseBus.NoiseEmitted += OnNoiseEmitted;
+            }
+            else
+            {
+                Debug.LogWarning($"{name}：EnemyBrain 未取得 INoiseBus，將聽不到噪音。", this);
+            }
 
             // 未指定 eye 時以自身作為視線起點
             Transform eyeTransform = _eye != null ? _eye : transform;
@@ -90,6 +104,7 @@ namespace GunFight.AI.Enemy
                 _context,
                 new AttackBehaviour(_context),
                 new ChaseBehaviour(_context),
+                new AttentionBehaviour(_context),
                 new MoveToLastKnownBehaviour(_context),
                 new LookAroundBehaviour(_context),
                 new PatrolBehaviour(_context),
@@ -117,8 +132,51 @@ namespace GunFight.AI.Enemy
 
         private void OnDestroy()
         {
+            Unsubscribe();
+        }
+
+        /// <summary>
+        /// 取消噪音頻道與 Health 的所有訂閱。重複呼叫不會有問題。
+        /// </summary>
+        private void Unsubscribe()
+        {
+            if (_noiseBus != null)
+                _noiseBus.NoiseEmitted -= OnNoiseEmitted;
+
             if (_health != null)
+            {
                 _health.Died -= OnDied;
+                _health.Damaged -= OnDamaged;
+            }
+        }
+
+        /// <summary>
+        /// 聽到噪音：不是自己發出、且在 hearingRange 內時被吸引注意。
+        /// </summary>
+        private void OnNoiseEmitted(NoiseInfo info)
+        {
+            if (!_isActive || info.Source == gameObject)
+                return;
+
+            if (Vector3.Distance(transform.position, info.Position) > _data.HearingRange)
+                return;
+
+            _context.TryAttract(info.Position);
+        }
+
+        /// <summary>
+        /// 受到攻擊：有來源時注意來源當下的位置，沒有來源時注意命中方向的反方向 5 公尺處。
+        /// </summary>
+        private void OnDamaged(DamageInfo info)
+        {
+            if (!_isActive)
+                return;
+
+            Vector3 position = info.Source != null
+                ? info.Source.transform.position
+                : transform.position - info.HitDirection * 5f;
+
+            _context.TryAttract(position);
         }
 
         /// <summary>
@@ -135,6 +193,7 @@ namespace GunFight.AI.Enemy
 
         private void OnDied()
         {
+            Unsubscribe();
             Halt();
             _currentBehaviour = "Dead";
             _agent.enabled = false;
@@ -257,6 +316,10 @@ namespace GunFight.AI.Enemy
             // 攻擊距離
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, _data.AttackRange);
+
+            // 聽力範圍
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawWireSphere(transform.position, _data.HearingRange);
 
             // 執行中：看得到目標時畫出視線，有最後目擊位置時標出位置
             if (_context == null)

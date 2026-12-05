@@ -6,6 +6,7 @@
         "GunFight.Weapons",
         "GunFight.Combat",
         "GunFight.Data",
+        "GunFight.Surfaces",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],

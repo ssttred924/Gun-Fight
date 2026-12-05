@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace GunFight.Surfaces
@@ -44,6 +45,9 @@ namespace GunFight.Surfaces
 
         private Transform RayOriginTransform => _rayOrigin != null ? _rayOrigin : transform;
 
+        /// <summary>每一步偵測到地面時觸發（不論是否已注入表面特效服務），參數為地面命中點。</summary>
+        public event Action<Vector3> Stepped;
+
         /// <summary>
         /// 注入表面特效服務；未注入時不播放腳步聲。
         /// </summary>
@@ -65,15 +69,17 @@ namespace GunFight.Surfaces
         }
 
         /// <summary>
-        /// 觸發一步：向下偵測地面，打到時依地面材質與目前速度播放腳步聲。
-        /// 未打到地面或未注入服務時略過。
+        /// 觸發一步：向下偵測地面，打到時觸發 Stepped，並依地面材質與目前速度播放腳步聲。
+        /// 未打到地面時略過；未注入服務時只觸發 Stepped，不播放腳步聲。
         /// </summary>
         public void FootStep()
         {
-            if (_impactService == null)
+            if (!TryGetGround(out RaycastHit hit))
                 return;
 
-            if (!TryGetGround(out RaycastHit hit))
+            Stepped?.Invoke(hit.point);
+
+            if (_impactService == null)
                 return;
 
             _impactService.HandleImpact(hit.collider, hit.point, hit.normal, _impactType, GetVolumeScale());
