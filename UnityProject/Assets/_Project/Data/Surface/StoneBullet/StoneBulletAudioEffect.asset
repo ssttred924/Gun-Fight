@@ -33,29 +33,38 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b29b17613813a674bb47c4b2f5f77a37, type: 3}
   - {fileID: 8300000, guid: 1f3ba58597bf5094a88365628d329878, type: 3}
   - {fileID: 8300000, guid: 076b7e4468305e34e8c151bbb526fc7e, type: 3}
-  _volumeRange: {x: 0, y: 1}
+  _volumeRange: {x: 0.1, y: 0.3}
   _audioMinDistance: 1
-  _audioMaxDistance: 15
+  _audioMaxDistance: 10
   _rolloffCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -1
-      outSlope: -1
-      tangentMode: 34
+      time: 0.0083351135
+      value: 1.0023804
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
       weightedMode: 0
       inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.8646378
+      value: 0.6620468
+      inSlope: -1.3576101
+      outSlope: -1.3576101
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
       value: 0
-      inSlope: -1
-      outSlope: -1
-      tangentMode: 34
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
