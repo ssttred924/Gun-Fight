@@ -122,6 +122,10 @@ namespace GunFight.Bootstrap
 
             foreach (EnemyBrain enemy in _enemies)
             {
+                // 已被 Destroy 的敵人直接略過
+                if (enemy == null)
+                    continue;
+
                 foreach (FootstepEmitter footstepEmitter in enemy.transform.GetComponentsInChildren<FootstepEmitter>())
                 {
                     footstepEmitter.SetImpactService(_impactService);
@@ -179,6 +183,7 @@ namespace GunFight.Bootstrap
 
             foreach (EnemyBrain enemy in _enemies)
             {
+                // 已被 Destroy 的敵人（例如屍體已移除）直接略過
                 if (enemy != null)
                     enemy.Stop();
             }

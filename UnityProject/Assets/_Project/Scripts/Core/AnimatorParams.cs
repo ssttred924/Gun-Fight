@@ -14,7 +14,10 @@ namespace GunFight.Core
         /// <summary>型別：Float。使用於：Enemy.controller。</summary>
         public static readonly int Speed = Animator.StringToHash("Speed");
 
-        /// <summary>型別：Bool。使用於：Enemy.controller。</summary>
-        public static readonly int IsDead = Animator.StringToHash("IsDead");
+        /// <summary>型別：Trigger。使用於：Enemy.controller。</summary>
+        public static readonly int DyingTrigger = Animator.StringToHash("DyingTrigger");
+
+        /// <summary>型別：Int。使用於：Enemy.controller。</summary>
+        public static readonly int DyingType = Animator.StringToHash("DyingType");
     }
 }

@@ -138,7 +138,8 @@ namespace GunFight.AI.Enemy
             Halt();
             _currentBehaviour = "Dead";
             _agent.enabled = false;
-            _animator.SetBool(AnimatorParams.IsDead, true);
+            _animator.SetInteger(AnimatorParams.DyingType, UnityEngine.Random.Range(1, 4));
+            _animator.SetTrigger(AnimatorParams.DyingTrigger);
         }
 
         /// <summary>

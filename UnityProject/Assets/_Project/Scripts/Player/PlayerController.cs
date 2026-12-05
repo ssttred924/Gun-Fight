@@ -12,7 +12,7 @@ namespace GunFight.Player
     [RequireComponent(typeof(PlayerMotor))]
     [RequireComponent(typeof(PlayerLook))]
     [RequireComponent(typeof(Health))]
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, IAmmoReceiver
     {
         [SerializeField] private Gun _gun;
         [Tooltip("敵人瞄準與追擊的位置；未指定時使用自身 Transform。")]
@@ -22,6 +22,7 @@ namespace GunFight.Player
         private PlayerLook _look;
         private Health _health;
         private IPlayerInput _input;
+        private AmmoReserve _ammoReserve;
         private bool _isDead;
         private bool _isControlEnabled = true;
 
@@ -51,6 +52,7 @@ namespace GunFight.Player
             }
 
             _input = input;
+            _ammoReserve = ammoReserve;
             _motor = GetComponent<PlayerMotor>();
             _look = GetComponent<PlayerLook>();
             _health = GetComponent<Health>();
@@ -89,6 +91,18 @@ namespace GunFight.Player
                 return;
 
             _look.SetCursorLocked(enabled && !_isDead);
+        }
+
+        /// <summary>
+        /// 補充備用彈藥。未初始化、沒有備用彈藥或已死亡時不加入。
+        /// </summary>
+        /// <returns>實際加入的數量。</returns>
+        public int AddAmmo(int amount)
+        {
+            if (_input == null || _ammoReserve == null || _isDead)
+                return 0;
+
+            return _ammoReserve.Add(amount);
         }
 
         private void Update()
