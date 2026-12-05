@@ -45,7 +45,9 @@ namespace GunFight.AI.Enemy
         private INoiseBus _noiseBus;
         // AI 是否運作中：Initialize 後為 true，Stop 或死亡後為 false
         private bool _isActive;
-        
+
+        /// <summary>敵人持有的槍械；未指定時為 null。</summary>
+        public Gun Gun => _gun;
 
         /// <summary>
         /// 建立 AI 所需的物件並開始運作。

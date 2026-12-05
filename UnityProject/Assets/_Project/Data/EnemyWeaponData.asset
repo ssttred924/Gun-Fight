@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e839b16dc0008143b726c3390bf4dc5, type: 3}
   m_Name: EnemyWeaponData
   m_EditorClassIdentifier: GunFight.Data::GunFight.Data.WeaponData
-  _damage: 5
+  _damage: 10
   _range: 100
   _fireRate: 10
-  _spreadAngle: 5
+  _spreadAngle: 15
   _isAutomatic: 1
   _clipSize: 30
   _reloadTime: 0.75

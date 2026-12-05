@@ -14755,7 +14755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: GunFight.Weapons::GunFight.Weapons.AmmoPickup
   _defaultAmount: 15
   _lifetime: 30
-  _pickupClip: {fileID: 0}
+  _pickupClip: {fileID: 8300000, guid: 3e26613efdacc904f83f74e171a97b7c, type: 3}
   _rotateSpeed: 0
 --- !u!1 &7372205211562084913
 GameObject:

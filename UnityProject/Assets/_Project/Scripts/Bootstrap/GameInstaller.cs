@@ -141,6 +141,11 @@ namespace GunFight.Bootstrap
                 if (enemy == null)
                     continue;
 
+                GunEffects gunEffects = enemy.Gun.GetComponent<GunEffects>();
+
+                if (gunEffects != null)
+                    gunEffects.SetImpactService(_impactService);
+
                 foreach (FootstepEmitter footstepEmitter in enemy.transform.GetComponentsInChildren<FootstepEmitter>())
                 {
                     footstepEmitter.SetImpactService(_impactService);
