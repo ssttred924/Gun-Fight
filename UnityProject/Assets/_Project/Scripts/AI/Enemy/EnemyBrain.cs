@@ -91,7 +91,8 @@ namespace GunFight.AI.Enemy
                 new ChaseBehaviour(_context),
                 new MoveToLastKnownBehaviour(_context),
                 new LookAroundBehaviour(_context),
-                new PatrolBehaviour(_context));
+                new PatrolBehaviour(_context),
+                new WanderBehaviour(_context));
 
             _isRunning = true;
         }
@@ -232,7 +233,7 @@ namespace GunFight.AI.Enemy
             return true;
         }
 
-        private void OnDrawGizmosSelected()
+        private void OnDrawGizmos()
         {
             if (_data == null)
                 return;

@@ -12,6 +12,7 @@ namespace GunFight.AI.Enemy
         private const int ChasePriority = 80;
         private const int SearchPriority = 50;
         private const int PatrolPriority = 10;
+        private const int WanderPriority = 10;
         private const int DisabledPriority = -1;
 
         // 攻擊中時放寬攻擊距離的倍率，避免目標在邊界來回時頻繁切換攻擊與追擊
@@ -29,7 +30,8 @@ namespace GunFight.AI.Enemy
             ChaseBehaviour chase,
             MoveToLastKnownBehaviour moveToLastKnown,
             LookAroundBehaviour lookAround,
-            PatrolBehaviour patrol)
+            PatrolBehaviour patrol,
+            WanderBehaviour wander)
         {
             // 攻擊
             BTAction attackNode = new BTAction(Endless, WaitType.NoWait, "Attack");
@@ -68,7 +70,14 @@ namespace GunFight.AI.Enemy
             patrolNode.OnEnter += patrol.Enter;
             patrolNode.OnUpdate += patrol.Update;
             patrolNode.OnExit += patrol.Exit;
-            patrolNode.Priority = () => PatrolPriority;
+            patrolNode.Priority = () => HasPatrolPoints(context) ? PatrolPriority : DisabledPriority;
+
+            // 遊走：沒有巡邏點時取代巡邏
+            BTAction wanderNode = new BTAction(Endless, WaitType.NoWait, "Wander");
+            wanderNode.OnEnter += wander.Enter;
+            wanderNode.OnUpdate += wander.Update;
+            wanderNode.OnExit += wander.Exit;
+            wanderNode.Priority = () => HasPatrolPoints(context) ? DisabledPriority : WanderPriority;
 
             // 根節點：依優先度選擇分支
             BTSelect root = new BTSelect("EnemyRoot");
@@ -76,7 +85,13 @@ namespace GunFight.AI.Enemy
             root.AddChildNode(chaseNode);
             root.AddChildNode(searchNode);
             root.AddChildNode(patrolNode);
+            root.AddChildNode(wanderNode);
             return root;
+        }
+
+        private static bool HasPatrolPoints(EnemyContext context)
+        {
+            return context.PatrolPoints != null && context.PatrolPoints.Length > 0;
         }
 
         private static bool IsTargetInAttackRange(EnemyContext context)

@@ -16,6 +16,11 @@ namespace GunFight.Data
         [SerializeField, Min(0f)] private float _chaseSpeed = 4.5f;
         [SerializeField, Min(0f)] private float _patrolWaitTime = 2f;
 
+        [Header("遊走（沒有巡邏點時使用，移動速度沿用 patrolSpeed）")]
+        [SerializeField, Min(0f)] private float _wanderRadius = 3f;
+        [SerializeField, Min(0f)] private float _wanderRestMin = 1f;
+        [SerializeField, Min(0f)] private float _wanderRestMax = 3f;
+
         [Header("感知")]
         [SerializeField, Min(0f)] private float _viewDistance = 20f;
         [SerializeField, Range(0f, 360f)] private float _viewAngle = 110f;
@@ -73,5 +78,14 @@ namespace GunFight.Data
 
         /// <summary>抵達巡邏點後停留的秒數。</summary>
         public float PatrolWaitTime => _patrolWaitTime;
+
+        /// <summary>遊走時以目前位置為中心挑選目標點的半徑。</summary>
+        public float WanderRadius => _wanderRadius;
+
+        /// <summary>遊走抵達目標點後休息的最短秒數。</summary>
+        public float WanderRestMin => _wanderRestMin;
+
+        /// <summary>遊走抵達目標點後休息的最長秒數。</summary>
+        public float WanderRestMax => _wanderRestMax;
     }
 }

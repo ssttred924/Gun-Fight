@@ -16,10 +16,16 @@ MonoBehaviour:
   _patrolSpeed: 2
   _chaseSpeed: 4.5
   _patrolWaitTime: 2
+  _wanderRadius: 20
+  _wanderRestMin: 1
+  _wanderRestMax: 3
   _viewDistance: 20
   _viewAngle: 110
   _sightMemoryTime: 0.3
   _attackRange: 12
-  _damage: 10
-  _fireRate: 2
+  _reactionTime: 0.4
+  _burstCountMin: 2
+  _burstCountMax: 4
+  _burstPauseMin: 0.4
+  _burstPauseMax: 1
   _lookAroundDuration: 4
