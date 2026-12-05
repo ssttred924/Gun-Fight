@@ -15,7 +15,7 @@ MonoBehaviour:
   _damage: 10
   _range: 100
   _fireRate: 10
-  _spreadAngle: 15
+  _spreadAngle: 10
   _isAutomatic: 1
   _clipSize: 30
   _reloadTime: 0.75
