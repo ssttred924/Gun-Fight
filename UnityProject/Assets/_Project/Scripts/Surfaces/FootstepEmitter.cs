@@ -53,10 +53,22 @@ namespace GunFight.Surfaces
         }
 
         /// <summary>
+        /// 可由動畫事件呼叫。
+        /// /// </summary>
+        public void FootStepAudio(AnimationEvent animationEvent)
+        {
+            if (animationEvent.animatorClipInfo.weight < 0.5f)
+            {
+                return;
+            }
+            FootStep();
+        }
+
+        /// <summary>
         /// 觸發一步：向下偵測地面，打到時依地面材質與目前速度播放腳步聲。
-        /// 未打到地面或未注入服務時略過。可由動畫事件呼叫。
+        /// 未打到地面或未注入服務時略過。
         /// </summary>
-        public void Step()
+        public void FootStep()
         {
             if (_impactService == null)
                 return;
@@ -103,7 +115,7 @@ namespace GunFight.Surfaces
             {
                 _airTime = 0f;
                 _distanceAccumulated = 0f;
-                Step();
+                FootStep();
                 return;
             }
 
@@ -118,7 +130,7 @@ namespace GunFight.Surfaces
                 return;
 
             _distanceAccumulated -= _strideLength;
-            Step();
+            FootStep();
         }
 
         /// <summary>

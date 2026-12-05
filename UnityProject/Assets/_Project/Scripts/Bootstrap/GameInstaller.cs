@@ -119,6 +119,14 @@ namespace GunFight.Bootstrap
             {
                 footstepEmitter.SetImpactService(_impactService);
             }
+
+            foreach (EnemyBrain enemy in _enemies)
+            {
+                foreach (FootstepEmitter footstepEmitter in enemy.transform.GetComponentsInChildren<FootstepEmitter>())
+                {
+                    footstepEmitter.SetImpactService(_impactService);
+                }
+            }
         }
 
         private void OnDestroy()

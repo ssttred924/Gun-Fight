@@ -117073,6 +117073,7 @@ GameObject:
   - component: {fileID: 33410741950858765}
   - component: {fileID: 23207033461548443}
   - component: {fileID: 64572261789088637}
+  - component: {fileID: 64572261789088638}
   m_Layer: 8
   m_Name: SM_Env_DirtRoad_End_01
   m_TagString: Untagged
@@ -123171,7 +123172,7 @@ Transform:
   m_GameObject: {fileID: 1309009391209834}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.30005723, z: -0, w: 0.9539212}
-  m_LocalPosition: {x: 39.439003, y: -27.965153, z: -14.986076}
+  m_LocalPosition: {x: 39.439003, y: -28.32, z: -14.986076}
   m_LocalScale: {x: 1.426203, y: 1.019685, z: 1.9690856}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -153575,7 +153576,7 @@ Transform:
   m_GameObject: {fileID: 1773013837707846}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.60290915, z: -0, w: 0.79780984}
-  m_LocalPosition: {x: 51.698997, y: -28.055153, z: -41.586075}
+  m_LocalPosition: {x: 51.698997, y: -28.9, z: -41.586075}
   m_LocalScale: {x: 2.1784987, y: 1.0913316, z: 1.3026327}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -302397,6 +302398,19 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 43926516397305936, guid: e90f0219a54400c4fbb2ca32327ebaf4, type: 2}
+--- !u!114 &64572261789088638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860196347213527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41dde3fcb3efbeb4490978a686935ace, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: GunFight.Surfaces::GunFight.Surfaces.ObjectMaterialInfo
+  materialType: 5
 --- !u!64 &64580951530489333
 MeshCollider:
   m_ObjectHideFlags: 0
