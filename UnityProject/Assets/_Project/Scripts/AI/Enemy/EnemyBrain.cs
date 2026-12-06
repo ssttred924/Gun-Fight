@@ -106,7 +106,6 @@ namespace GunFight.AI.Enemy
                 _context,
                 new AttackBehaviour(_context),
                 new ChaseBehaviour(_context),
-                new AttentionBehaviour(_context),
                 new MoveToLastKnownBehaviour(_context),
                 new LookAroundBehaviour(_context),
                 new PatrolBehaviour(_context),
