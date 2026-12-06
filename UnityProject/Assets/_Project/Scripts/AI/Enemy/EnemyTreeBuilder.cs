@@ -29,7 +29,6 @@ namespace GunFight.AI.Enemy
             EnemyContext context,
             AttackBehaviour attack,
             ChaseBehaviour chase,
-            AttentionBehaviour attention,
             MoveToLastKnownBehaviour moveToLastKnown,
             LookAroundBehaviour lookAround,
             PatrolBehaviour patrol,
@@ -48,13 +47,6 @@ namespace GunFight.AI.Enemy
             chaseNode.OnUpdate += chase.Update;
             chaseNode.OnExit += chase.Exit;
             chaseNode.Priority = () => context.CanSeeTarget ? ChasePriority : DisabledPriority;
-
-            // 注意：聽到噪音或受到攻擊時轉向來源
-            BTAction attentionNode = new BTAction(Endless, WaitType.NoWait, "Attention");
-            attentionNode.OnEnter += attention.Enter;
-            attentionNode.OnUpdate += attention.Update;
-            attentionNode.OnExit += attention.Exit;
-            attentionNode.Priority = () => context.HasAttention ? AttentionPriority : DisabledPriority;
 
             // 搜索：前往最後目擊位置 → 環顧四周
             BTAction moveToLastKnownNode = new BTAction(Endless, WaitType.NoWait, "MoveToLastKnown");
@@ -92,7 +84,6 @@ namespace GunFight.AI.Enemy
             BTSelect root = new BTSelect("EnemyRoot");
             root.AddChildNode(attackNode);
             root.AddChildNode(chaseNode);
-            root.AddChildNode(attentionNode);
             root.AddChildNode(searchNode);
             root.AddChildNode(patrolNode);
             root.AddChildNode(wanderNode);
